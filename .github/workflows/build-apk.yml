@@ -22,7 +22,7 @@ jobs:
           python3 - <<'PY'
           import re, pathlib
           html = pathlib.Path('app/src/main/assets/index.html').read_text(encoding='utf-8')
-          scripts = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', html, flags=re.I)
+          scripts = re.findall(r'<script[^>]*>(.*?)</script>', html, flags=re.I|re.S)
           assert scripts, 'No inline JavaScript found'
           for i, script in enumerate(scripts):
               pathlib.Path(f'/tmp/vaibhav-inline-{i}.js').write_text(script, encoding='utf-8')
