@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaibhav Japanese Sensei | वैभव जपानी सेन्सेई</title>
+
+    <!-- PWA Meta Tags & Dynamic Manifest Link -->
+    <meta name="theme-color" content="#132036">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vaibhav Sensei">
+    <link id="pwa-manifest-link" rel="manifest" href="">
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
+    
+    <!-- Google Fonts: Inter, Noto Sans JP, Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        jp: ['Noto Sans JP', 'sans-serif'],
+                        mr: ['Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        indigoJp: {
+                            50: '#eef2f6',
+                            100: '#d5e0ec',
+                            700: '#2b4570',
+                            800: '#1e3252',
+                            900: '#132036',
+                        },
+                        crimsonJp: {
+                            500: '#d9383a',
+                            600: '#bc2b2d',
+                            700: '#9e2123',
+                        },
+                        creamJp: {
+                            50: '#fdfbf7',
+                            100: '#f7f3eb',
+                            200: '#ede5d5',
+                        },
+                        sakura: {
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            400: '#f472b6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #fdfbf7;
+            color: #132036;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Japanese Asanoha / Wave background pattern */
+        .jp-pattern {
+            background-image: radial-gradient(#d5e0ec 0.75px, transparent 0.75px), radial-gradient(#d5e0ec 0.75px, #fdfbf7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        /* 3D Flashcard Flip Animation */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Sakura Petal Floating Animation */
+        @keyframes floatPetal {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-10px) rotate(15deg); opacity: 1; }
+            100% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+        }
+        .sakura-float {
+            animation: floatPetal 4s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar for horizontal tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="jp-pattern min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header & Branding -->
+    <header class="bg-indigoJp-900 text-white shadow-lg border-b-4 border-crimsonJp-600 relative overflow-hidden">
+        <!-- Decorative SVG Torii & Mt Fuji Silhouette -->
+        <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+            <svg width="260" height="120" viewBox="0 0 260 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 120L95 35C102 27 115 27 122 35L195 120H20Z" fill="#ffffff"/>
+                <path d="M95 35L82 50L95 46L108 52L120 45L133 50L122 35C115 27 102 27 95 35Z" fill="#d9383a"/>
+                <!-- Torii Gate -->
+                <rect x="195" y="55" width="8" height="65" fill="#d9383a"/>
+                <rect x="235" y="55" width="8" height="65" fill="#d9383a"/>
+                <path d="M180 48H258L252 56H186L180 48Z" fill="#d9383a"/>
+                <rect x="188" y="66" width="62" height="6" fill="#d9383a"/>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 py-5 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- Brand Title -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-14 h-14 rounded-2xl bg-crimsonJp-600 flex flex-col items-center justify-center shadow-md border-2 border-creamJp-100 shrink-0">
+                        <span class="font-jp font-black text-2xl leading-none text-white">先生</span>
+                        <span class="text-[10px] font-bold tracking-widest uppercase text-sakura-100 mt-0.5">SENSEI</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                                Vaibhav Japanese Sensei
+                            </h1>
+                            <span class="text-sakura-400 sakura-float text-xl" title="Sakura">🌸</span>
+                        </div>
+                        <p class="text-indigoJp-100 text-sm sm:text-base font-mr">
+                            Learn Japanese with Vaibhav Sensei • <span class="text-sakura-200 font-medium">सोप्या मराठीतून जपानी शिका</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Gamification & Progress Tracker -->
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 bg-indigoJp-800/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-indigoJp-700 self-start md:self-auto">
+                    <button onclick="handleInstallClick()" id="header-install-btn" class="bg-crimsonJp-600 hover:bg-crimsonJp-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-md transition flex items-center gap-2 border border-white/15">
+                        <i class="fa-solid fa-download"></i>
+                        <span class="font-mr">Install App (अ‍ॅप डाउनलोड)</span>
+                    </button>
+                    <div class="h-8 w-[1px] bg-indigoJp-700 hidden sm:block"></div>
+                    <div class="flex items-center gap-2" title="Daily Streak">
+                        <div class="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-indigoJp-100">Streak</div>
+                            <div class="font-bold text-sm sm:text-base"><span id="stat-streak">1</span> Day</div>
+                        </div>
+                    </div>
+                    <div class="h-8 w-[1px] bg-indigoJp-700"></div>
+                    <div class="flex items-center gap-2" title="Experience Points">
+                        <div class="w-9 h-9 rounded-xl bg-yellow-500/20 text-yellow-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-indigoJp-100">Sensei XP</div>
+                            <div class="font-bold text-sm sm:text-base"><span id="stat-xp">0</span> XP</div>
+                        </div>
+                    </div>
+                    <div class="h-8 w-[1px] bg-indigoJp-700"></div>
+                    <div class="flex items-center gap-2" title="Mastered Words">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-indigoJp-100">Mastered</div>
+                            <div class="font-bold text-sm sm:text-base"><span id="stat-mastered">0</span> Words</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Banner -->
+            <div class="mt-4 bg-gradient-to-r from-crimsonJp-700/80 via-indigoJp-800 to-indigoJp-800 border border-crimsonJp-500/40 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-white text-crimsonJp-600 font-jp font-bold text-xs px-2.5 py-1 rounded-lg shadow-sm">ようこそ!</span>
+                    <p class="text-sm sm:text-base font-medium text-creamJp-50 font-mr">
+                        <span class="font-bold text-white">Yōkoso!</span> वैभव जपानी सेन्सेई मध्ये आपले स्वागत आहे! Let's master JLPT N5 step-by-step.
+                    </p>
+                </div>
+                <button onclick="speakJapanese('ようこそ！वैभव जपानी सेन्सेई मध्ये आपले स्वागत आहे')" class="self-start sm:self-auto text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-volume-high text-sakura-200"></i>
+                    <span>Hear Greeting</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="sticky top-0 z-30 bg-creamJp-50/95 backdrop-blur-md border-b border-creamJp-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex overflow-x-auto no-scrollbar py-2.5 gap-2" role="tablist">
+                <button onclick="switchTab('kana')" id="tab-btn-kana" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-indigoJp-900 text-white shadow-sm">
+                    <span class="font-jp text-base">あ</span>
+                    <span>1. Kana Chart (मुळाक्षरे)</span>
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
+                    <i class="fa-solid fa-layer-group text-crimsonJp-600"></i>
+                    <span>2. Daily Vocab (शब्दसंग्रह)</span>
+                </button>
+                <button onclick="switchTab('grammar')" id="tab-btn-grammar" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
+                    <i class="fa-solid fa-puzzle-piece text-indigoJp-700"></i>
+                    <span>3. Grammar Builder (वाक्यरचना)</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
+                    <i class="fa-solid fa-trophy text-amber-500"></i>
+                    <span>4. Practice Quiz (सराव चाचणी)</span>
+                </button>
+                <button onclick="switchTab('ai')" id="tab-btn-ai" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
+                    <i class="fa-solid fa-wand-magic-sparkles text-crimsonJp-600"></i>
+                    <span>5. AI Sensei Doubt Solver</span>
+                </button>
+                <button onclick="switchTab('install')" id="tab-btn-install" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i>
+                    <span>6. Get App (अ‍ॅप इन्स्टॉल)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- MODULE 1: HIRAGANA & KATAKANA CHART (मुळाक्षरे)             -->
+        <!-- ========================================================= -->
+        <section id="module-kana" class="module-section space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-creamJp-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-creamJp-200">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-indigoJp-900 flex items-center gap-2">
+                            <span>Japanese Kana Chart</span>
+                            <span class="text-sm font-mr font-semibold bg-sakura-100 text-crimsonJp-700 px-3 py-0.5 rounded-full">मुळाक्षरे</span>
+                        </h2>
+                        <p class="text-sm text-gray-600 mt-1 font-mr">
+                            कोणत्याही अक्षरावर क्लिक करा आणि त्याचा अचूक जपानी उच्चार ऐका! (Click any character to hear pronunciation)
+                        </p>
+                    </div>
+                    <!-- Script Toggle -->
+                    <div class="inline-flex bg-creamJp-100 p-1.5 rounded-xl border border-creamJp-200 self-start">
+                        <button onclick="setKanaType('hiragana')" id="btn-hiragana" class="px-4 py-2 rounded-lg text-sm font-bold transition bg-crimsonJp-600 text-white shadow-sm">
+                            Hiragana (ひらがな)
+                        </button>
+                        <button onclick="setKanaType('katakana')" id="btn-katakana" class="px-4 py-2 rounded-lg text-sm font-bold transition text-indigoJp-800 hover:bg-white/60">
+                            Katakana (カタカナ)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sensei Tip Box -->
+                <div class="mt-4 bg-indigoJp-50 border-l-4 border-indigoJp-700 p-3.5 rounded-r-xl flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info text-indigoJp-700 mt-0.5"></i>
+                    <div class="text-xs sm:text-sm text-indigoJp-900 font-mr" id="kana-tip-text">
+                        <strong>Vaibhav Sensei Tip:</strong> <strong>Hiragana (हिरागाना)</strong> ही मूळ जपानी शब्दांसाठी आणि व्याकरणासाठी वापरली जाते. मराठी स्वरांसारखेच जपानी उच्चार खूप सोपे आहेत!
+                    </div>
+                </div>
+
+                <!-- 5-Column Vowel Header -->
+                <div class="grid grid-cols-5 gap-2 sm:gap-3 mt-6 mb-2 text-center font-bold text-xs sm:text-sm text-indigoJp-700 uppercase tracking-wider">
+                    <div class="bg-creamJp-100 py-1.5 rounded-lg">A (अ)</div>
+                    <div class="bg-creamJp-100 py-1.5 rounded-lg">I (इ)</div>
+                    <div class="bg-creamJp-100 py-1.5 rounded-lg">U (उ)</div>
+                    <div class="bg-creamJp-100 py-1.5 rounded-lg">E (ए)</div>
+                    <div class="bg-creamJp-100 py-1.5 rounded-lg">O (ओ)</div>
+                </div>
+
+                <!-- Interactive Kana Grid -->
+                <div id="kana-grid" class="grid grid-cols-5 gap-2 sm:gap-3">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 2: DAILY VOCABULARY & GREETINGS (JLPT N5)          -->
+        <!-- ========================================================= -->
+        <section id="module-vocab" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-creamJp-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-creamJp-200">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-indigoJp-900 flex items-center gap-2">
+                            <span>JLPT N5 Flashcards</span>
+                            <span class="text-sm font-mr font-semibold bg-indigoJp-100 text-indigoJp-800 px-3 py-0.5 rounded-full">दैनंदिन शब्दसंग्रह</span>
+                        </h2>
+                        <p class="text-sm text-gray-600 mt-1 font-mr">
+                            कार्डवर क्लिक करून मराठी आणि इंग्रजी अर्थ पहा. शब्द शिकल्यावर <strong>"Mark Learned"</strong> वर क्लिक करा (+10 XP).
+                        </p>
+                    </div>
+                    <!-- Filter by Learned Status -->
+                    <div class="flex items-center gap-2">
+                        <label class="inline-flex items-center cursor-pointer bg-creamJp-100 px-3.5 py-2 rounded-xl border border-creamJp-200">
+                            <input type="checkbox" id="hide-learned-toggle" onchange="renderVocabCards()" class="w-4 h-4 text-crimsonJp-600 rounded focus:ring-crimsonJp-500">
+                            <span class="ml-2 text-xs sm:text-sm font-semibold text-indigoJp-900">Hide Mastered Words</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex overflow-x-auto no-scrollbar gap-2 py-4" id="vocab-categories">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Flashcards Grid -->
+                <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mt-2">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 3: GRAMMAR & SENTENCE BUILDER (वाक्यरचना)           -->
+        <!-- ========================================================= -->
+        <section id="module-grammar" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-creamJp-200">
+                <div class="pb-4 border-b border-creamJp-200">
+                    <h2 class="text-xl sm:text-2xl font-bold text-indigoJp-900 flex items-center gap-2">
+                        <span>N5 Grammar & Sentence Builder</span>
+                        <span class="text-sm font-mr font-semibold bg-emerald-100 text-emerald-800 px-3 py-0.5 rounded-full">वाक्यरचना</span>
+                    </h2>
+                    <p class="text-sm text-gray-600 mt-1 font-mr">
+                        मराठी आणि जपानी वाक्यांची रचना (SOV - कर्ता + कर्म + क्रियापद) सारखीच असते! खालील सरावातून वाक्ये बनवा.
+                    </p>
+                </div>
+
+                <!-- Grammar Patterns Cards -->
+                <div id="grammar-list" class="space-y-6 mt-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 4: INTERACTIVE QUIZ (सराव चाचणी)                   -->
+        <!-- ========================================================= -->
+        <section id="module-quiz" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-creamJp-200 max-w-3xl mx-auto">
+                <div class="flex items-center justify-between pb-4 border-b border-creamJp-200">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-indigoJp-900 flex items-center gap-2">
+                            <span>Sensei's N5 Challenge</span>
+                            <span class="text-sm font-mr font-semibold bg-amber-100 text-amber-800 px-3 py-0.5 rounded-full">सराव चाचणी</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">Test your Kana, Greetings & Vocabulary knowledge</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-gray-500 block">High Score</span>
+                        <span class="font-bold text-lg text-crimsonJp-600"><span id="quiz-high-score">0</span> / 5</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Active Area -->
+                <div id="quiz-container" class="py-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 5: AI SENSEI DOUBT SOLVER (GEMINI POWERED)         -->
+        <!-- ========================================================= -->
+        <section id="module-ai" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-creamJp-200 max-w-4xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-creamJp-200">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-crimsonJp-600 to-indigoJp-900 text-white flex items-center justify-center text-xl shadow-md">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-indigoJp-900">Ask Vaibhav Sensei AI</h2>
+                            <p class="text-xs sm:text-sm text-gray-600 font-mr">मराठी किंवा इंग्रजी वाक्य लिहा — सेन्सेई तुम्हाला ते जपानी भाषेत शिकवतील!</p>
+                        </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-indigoJp-50 text-indigoJp-800 px-3 py-1.5 rounded-full border border-indigoJp-100 self-start">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Polite Desu/Masu Tutor
+                    </span>
+                </div>
+
+                <!-- Quick Prompt Suggestions -->
+                <div class="mt-4">
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Try asking Sensei (उदाहरणे):</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setAiPrompt('माझे नाव वैभव आहे आणि मी पुण्याहून आलो आहे.')" class="text-xs bg-creamJp-100 hover:bg-creamJp-200 text-indigoJp-900 px-3 py-1.5 rounded-lg border border-creamJp-200 transition font-mr">
+                            "माझे नाव वैभव आहे आणि मी पुण्याहून आलो आहे."
+                        </button>
+                        <button onclick="setAiPrompt('How do I politely ask for water in a restaurant?')" class="text-xs bg-creamJp-100 hover:bg-creamJp-200 text-indigoJp-900 px-3 py-1.5 rounded-lg border border-creamJp-200 transition">
+                            "Ask for water in a restaurant"
+                        </button>
+                        <button onclick="setAiPrompt('मला जपानी भाषा शिकायला खूप आवडते.')" class="text-xs bg-creamJp-100 hover:bg-creamJp-200 text-indigoJp-900 px-3 py-1.5 rounded-lg border border-creamJp-200 transition font-mr">
+                            "मला जपानी भाषा शिकायला खूप आवडते."
+                        </button>
+                        <button onclick="setAiPrompt('Office madhe boss la Good Morning kase mhanayche?')" class="text-xs bg-creamJp-100 hover:bg-creamJp-200 text-indigoJp-900 px-3 py-1.5 rounded-lg border border-creamJp-200 transition">
+                            "Office madhe boss la Good Morning kase mhanayche?"
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Input Form -->
+                <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="ai-input" placeholder="Type in Marathi, English, or Hinglish (e.g. जेवण झाले का?)..." 
+                        onkeydown="if(event.key==='Enter') askVaibhavSensei()"
+                        class="flex-grow px-4 py-3.5 rounded-xl border-2 border-creamJp-200 focus:border-indigoJp-700 focus:outline-none text-sm sm:text-base bg-creamJp-50/50 font-mr">
+                    <button onclick="askVaibhavSensei()" id="ai-submit-btn" class="bg-crimsonJp-600 hover:bg-crimsonJp-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                        <span>Translate & Explain</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <!-- AI Response Area -->
+                <div id="ai-response-area" class="mt-6">
+                    <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-6 text-center text-gray-500">
+                        <span class="text-3xl block mb-2">⛩️</span>
+                        <p class="font-medium text-indigoJp-900 font-mr">नमस्कार! मी तुमचा <strong>Vaibhav Sensei AI</strong> आहे.</p>
+                        <p class="text-xs sm:text-sm mt-1 font-mr">वर दिलेल्या बॉक्समध्ये कोणताही शब्द किंवा वाक्य टाइप करा. मी तुम्हाला त्याचे <strong>Japanese (Hiragana/Kanji), Romaji,</strong> आणि <strong>मराठी उच्चार</strong> समजावून सांगेन!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODULE 6: INSTALL APP / ADD TO HOME SCREEN GUIDE          -->
+        <!-- ========================================================= -->
+        <section id="module-install" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-creamJp-200 max-w-4xl mx-auto space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-creamJp-200">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-indigoJp-900 flex items-center gap-2">
+                            <span>Install Vaibhav Japanese Sensei App</span>
+                            <span class="text-sm font-mr font-semibold bg-emerald-100 text-emerald-800 px-3 py-0.5 rounded-full">अ‍ॅप इन्स्टॉल करा</span>
+                        </h2>
+                        <p class="text-sm text-gray-600 mt-1 font-mr">
+                            होम स्क्रीनवर अ‍ॅपसारखे इन्स्टॉल करा आणि ऑफलाइन (Kana, Vocab, Grammar, Quiz) सराव सुरू ठेवा!
+                        </p>
+                    </div>
+                    <button onclick="handleInstallClick()" id="guide-install-btn" class="bg-crimsonJp-600 hover:bg-crimsonJp-700 text-white font-bold px-5 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Install Now / Show Guide</span>
+                    </button>
+                </div>
+
+                <!-- Offline Status & PWA Capability Banner -->
+                <div id="pwa-status-banner" class="bg-indigoJp-50 border-l-4 border-indigoJp-700 p-4 rounded-r-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-wifi text-indigoJp-700 mt-1" id="connection-status-icon"></i>
+                        <div class="text-xs sm:text-sm text-indigoJp-900 font-mr">
+                            <strong id="connection-status-text">Online Mode:</strong> Kana, Flashcards, Grammar, आणि Quiz ऑफलाइन देखील चालतात. (AI Sensei साठी इंटरनेट आवश्यक आहे.)
+                        </div>
+                    </div>
+                    <span id="pwa-install-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-indigoJp-800 border border-indigoJp-100 self-start sm:self-center">
+                        PWA Ready
+                    </span>
+                </div>
+
+                <!-- Device Instructions Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Android Chrome -->
+                    <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg">
+                                <i class="fa-brands fa-android"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-indigoJp-900">Android (Chrome)</h3>
+                                <span class="text-xs text-emerald-700 font-semibold font-mr">अँड्रॉइड फोन</span>
+                            </div>
+                        </div>
+                        <ol class="text-xs sm:text-sm text-gray-700 space-y-2 list-decimal list-inside font-mr leading-relaxed">
+                            <li>वरील <strong>"Install App"</strong> बटणावर क्लिक करा किंवा Chrome च्या उजव्या कोपऱ्यातील <strong>तीन टिंबे (⋮)</strong> दाबा.</li>
+                            <li><strong>"Add to Home screen"</strong> किंवा <strong>"Install app"</strong> निवडा.</li>
+                            <li><strong>"Install"</strong> दाबा — तुमचे अ‍ॅप होम स्क्रीनवर येईल!</li>
+                        </ol>
+                    </div>
+
+                    <!-- iPhone Safari -->
+                    <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-indigoJp-900 text-white flex items-center justify-center text-lg">
+                                <i class="fa-brands fa-apple"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-indigoJp-900">iPhone / iPad (Safari)</h3>
+                                <span class="text-xs text-indigoJp-700 font-semibold font-mr">आयफोन / आयपॅड</span>
+                            </div>
+                        </div>
+                        <ol class="text-xs sm:text-sm text-gray-700 space-y-2 list-decimal list-inside font-mr leading-relaxed">
+                            <li>Safari ब्राउझरमध्ये खालच्या किंवा वरच्या <strong>Share</strong> बटणावर (<i class="fa-solid fa-arrow-up-from-bracket"></i>) क्लिक करा.</li>
+                            <li>खाली स्क्रोल करून <strong>"Add to Home Screen"</strong> निवडा.</li>
+                            <li>उजव्या कोपऱ्यातील <strong>"Add"</strong> दाबा — होम स्क्रीनवरून थेट अ‍ॅप उघडा.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Desktop Chrome / Edge -->
+                    <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-crimsonJp-600 text-white flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-desktop"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-indigoJp-900">Desktop (Chrome / Edge)</h3>
+                                <span class="text-xs text-crimsonJp-700 font-semibold font-mr">लॅपटॉप / कॉम्प्युटर</span>
+                            </div>
+                        </div>
+                        <ol class="text-xs sm:text-sm text-gray-700 space-y-2 list-decimal list-inside font-mr leading-relaxed">
+                            <li>अ‍ॅड्रेस बारच्या उजव्या बाजूला दिसणाऱ्या <strong>Install (<i class="fa-solid fa-download"></i>)</strong> आयकॉनवर क्लिक करा.</li>
+                            <li>किंवा ब्राउझर मेनूमधून <strong>"Cast, save, and share" → "Install page as app"</strong> निवडा.</li>
+                            <li>स्वतंत्र विंडोमध्ये Vaibhav Japanese Sensei वापरता येईल.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Standalone HTML File Download Helper -->
+                <div class="bg-indigoJp-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h4 class="font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-file-code text-sakura-200"></i>
+                            <span>Save Standalone App File (.html)</span>
+                        </h4>
+                        <p class="text-xs sm:text-sm text-indigoJp-100 font-mr">
+                            कॉम्प्युटर किंवा फोनमध्ये हा अ‍ॅप फाइल म्हणून सेव्ह करायचा असल्यास खालील बटणावरून डाउनलोड करा.
+                        </p>
+                    </div>
+                    <button onclick="downloadStandaloneHtml()" class="bg-white text-indigoJp-900 hover:bg-creamJp-100 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-floppy-disk text-crimsonJp-600"></i>
+                        <span>Download HTML File</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-indigoJp-900 text-indigoJp-100 py-5 mt-12 border-t border-indigoJp-800">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-jp font-bold text-white">頑張ってください！</span>
+                <span class="font-mr">(Ganbatte kudasai! - शुभेच्छा!)</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Crafted with ❤️ for <strong class="text-white">Vaibhav Japanese Sensei</strong> • Marathi & English JLPT N5 Companion
+            </p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. DATA REPOSITORY (KANA, VOCAB, GRAMMAR, QUIZ)
+        // ==========================================
+        const kanaData = [
+            // Vowels
+            { h: 'あ', k: 'ア', r: 'a', mr: 'अ', row: 'Vowels' },
+            { h: 'い', k: 'イ', r: 'i', mr: 'इ', row: 'Vowels' },
+            { h: 'う', k: 'ウ', r: 'u', mr: 'उ', row: 'Vowels' },
+            { h: 'え', k: 'エ', r: 'e', mr: 'ए', row: 'Vowels' },
+            { h: 'お', k: 'オ', r: 'o', mr: 'ओ', row: 'Vowels' },
+            // K-row
+            { h: 'か', k: 'カ', r: 'ka', mr: 'क', row: 'K' },
+            { h: 'き', k: 'キ', r: 'ki', mr: 'कि', row: 'K' },
+            { h: 'く', k: 'ク', r: 'ku', mr: 'कु', row: 'K' },
+            { h: 'け', k: 'ケ', r: 'ke', mr: 'के', row: 'K' },
+            { h: 'こ', k: 'コ', r: 'ko', mr: 'को', row: 'K' },
+            // S-row
+            { h: 'さ', k: 'サ', r: 'sa', mr: 'स', row: 'S' },
+            { h: 'し', k: 'シ', r: 'shi', mr: 'शि', row: 'S' },
+            { h: 'す', k: 'ス', r: 'su', mr: 'सु', row: 'S' },
+            { h: 'せ', k: 'セ', r: 'se', mr: 'से', row: 'S' },
+            { h: 'そ', k: 'ソ', r: 'so', mr: 'सो', row: 'S' },
+            // T-row
+            { h: 'た', k: 'タ', r: 'ta', mr: 'त', row: 'T' },
+            { h: 'ち', k: 'チ', r: 'chi', mr: 'चि', row: 'T' },
+            { h: 'つ', k: 'ツ', r: 'tsu', mr: 'त्सु', row: 'T' },
+            { h: 'て', k: 'テ', r: 'te', mr: 'ते', row: 'T' },
+            { h: 'と', k: 'ト', r: 'to', mr: 'तो', row: 'T' },
+            // N-row
+            { h: 'な', k: 'ナ', r: 'na', mr: 'न', row: 'N' },
+            { h: 'に', k: 'ニ', r: 'ni', mr: 'नि', row: 'N' },
+            { h: 'ぬ', k: 'ヌ', r: 'nu', mr: 'नु', row: 'N' },
+            { h: 'ね', k: 'ネ', r: 'ne', mr: 'ने', row: 'N' },
+            { h: 'の', k: 'ノ', r: 'no', mr: 'नो', row: 'N' },
+            // H-row
+            { h: 'は', k: 'ハ', r: 'ha', mr: 'ह', row: 'H' },
+            { h: 'ひ', k: 'ヒ', r: 'hi', mr: 'हि', row: 'H' },
+            { h: 'ふ', k: 'フ', r: 'fu', mr: 'फु', row: 'H' },
+            { h: 'へ', k: 'ヘ', r: 'he', mr: 'हे', row: 'H' },
+            { h: 'ほ', k: 'ホ', r: 'ho', mr: 'हो', row: 'H' },
+            // M-row
+            { h: 'ま', k: 'マ', r: 'ma', mr: 'म', row: 'M' },
+            { h: 'み', k: 'ミ', r: 'mi', mr: 'मि', row: 'M' },
+            { h: 'む', k: 'ム', r: 'mu', mr: 'मु', row: 'M' },
+            { h: 'め', k: 'メ', r: 'me', mr: 'मे', row: 'M' },
+            { h: 'も', k: 'モ', r: 'mo', mr: 'मो', row: 'M' },
+            // Y-row
+            { h: 'や', k: 'ヤ', r: 'ya', mr: 'य', row: 'Y' },
+            null,
+            { h: 'ゆ', k: 'ユ', r: 'yu', mr: 'यु', row: 'Y' },
+            null,
+            { h: 'よ', k: 'ヨ', r: 'yo', mr: 'यो', row: 'Y' },
+            // R-row
+            { h: 'ら', k: 'ラ', r: 'ra', mr: 'र', row: 'R' },
+            { h: 'り', k: 'リ', r: 'ri', mr: 'रि', row: 'R' },
+            { h: 'る', k: 'ル', r: 'ru', mr: 'रु', row: 'R' },
+            { h: 'れ', k: 'レ', r: 're', mr: 'रे', row: 'R' },
+            { h: 'ろ', k: 'ロ', r: 'ro', mr: 'रो', row: 'R' },
+            // W-row + N
+            { h: 'わ', k: 'ワ', r: 'wa', mr: 'व', row: 'W' },
+            null,
+            { h: 'ん', k: 'ン', r: 'n', mr: 'न् / अं', row: 'W' },
+            null,
+            { h: 'を', k: 'ヲ', r: 'wo (o)', mr: 'ओ', row: 'W' },
+        ];
+
+        const vocabCategories = [
+            { id: 'all', label: 'All (सर्व)', icon: 'fa-border-all' },
+            { id: 'greetings', label: 'Greetings (अभिवादन)', icon: 'fa-hands-praying' },
+            { id: 'numbers', label: 'Numbers (अंक)', icon: 'fa-hashtag' },
+            { id: 'food', label: 'Food & Veg (अन्न/शाकाहार)', icon: 'fa-bowl-rice' },
+            { id: 'travel', label: 'Travel (प्रवास)', icon: 'fa-train-subway' },
+            { id: 'workplace', label: 'Workplace/Factory (कामाचे ठिकाण)', icon: 'fa-industry' }
+        ];
+
+        const vocabList = [
+            // Greetings
+            { id: 'v1', cat: 'greetings', jp: 'おはようございます', kanji: 'お早うございます', romaji: 'Ohayō gozaimasu', en: 'Good Morning (Polite)', mr: 'शुभ सकाळ (नम्रपणे)' },
+            { id: 'v2', cat: 'greetings', jp: 'こんにちは', kanji: '今日は', romaji: 'Konnichiwa', en: 'Hello / Good Afternoon', mr: 'नमस्कार / शुभ दुपार' },
+            { id: 'v3', cat: 'greetings', jp: 'ありがとうございます', kanji: '有難うございます', romaji: 'Arigatō gozaimasu', en: 'Thank you very much', mr: 'खूप खूप धन्यवाद' },
+            { id: 'v4', cat: 'greetings', jp: 'すみません', kanji: '済みません', romaji: 'Sumimasen', en: 'Excuse me / I am sorry', mr: 'माफ करा / ऐका ना' },
+            { id: 'v5', cat: 'greetings', jp: 'はじめまして', kanji: '初めまして', romaji: 'Hajimemashite', en: 'Nice to meet you', mr: 'आपल्याला भेटून आनंद झाला' },
+            
+            // Numbers
+            { id: 'v6', cat: 'numbers', jp: 'いち / に / さん', kanji: '一 / 二 / 三', romaji: 'Ichi / Ni / San', en: 'One / Two / Three', mr: 'एक (१) / दोन (२) / तीन (३)' },
+            { id: 'v7', cat: 'numbers', jp: 'よん / ご / ろく', kanji: '四 / 五 / 六', romaji: 'Yon / Go / Roku', en: 'Four / Five / Six', mr: 'चार (४) / पाच (५) / सहा (६)' },
+            { id: 'v8', cat: 'numbers', jp: 'なな / はち / きゅう', kanji: '七 / 八 / 九', romaji: 'Nana / Hachi / Kyū', en: 'Seven / Eight / Nine', mr: 'सात (७) / आठ (८) / नऊ (९)' },
+            { id: 'v9', cat: 'numbers', jp: 'じゅう / ひゃく', kanji: '十 / 百', romaji: 'Jū / Hyaku', en: 'Ten / Hundred', mr: 'दहा (१०) / शंभर (१००)' },
+
+            // Food & Veg
+            { id: 'v10', cat: 'food', jp: 'みず', kanji: '水', romaji: 'Mizu', en: 'Water', mr: 'पाणी' },
+            { id: 'v11', cat: 'food', jp: 'やさい', kanji: '野菜', romaji: 'Yasai', en: 'Vegetables', mr: 'भाज्या / पालेभाज्या' },
+            { id: 'v12', cat: 'food', jp: 'ごはん', kanji: 'ご飯', romaji: 'Gohan', en: 'Cooked Rice / Meal', mr: 'भात / जेवण' },
+            { id: 'v13', cat: 'food', jp: 'にくとさかなはたべません', kanji: '肉と魚は食べません', romaji: 'Niku to sakana wa tabemasen', en: 'I do not eat meat or fish (Veg)', mr: 'मी मांस आणि मासे खात नाही (शाकाहारी)' },
+            { id: 'v14', cat: 'food', jp: 'おいしいです', kanji: '美味しいです', romaji: 'Oishii desu', en: 'It is delicious!', mr: 'खूप चविष्ट आहे!' },
+
+            // Travel
+            { id: 'v15', cat: 'travel', jp: 'えき', kanji: '駅', romaji: 'Eki', en: 'Train Station', mr: 'रेल्वे स्टेशन' },
+            { id: 'v16', cat: 'travel', jp: 'でんしゃ', kanji: '電車', romaji: 'Densha', en: 'Electric Train', mr: 'रेल्वे / ट्रेन' },
+            { id: 'v17', cat: 'travel', jp: 'きっぷ', kanji: '切符', romaji: 'Kippu', en: 'Ticket', mr: 'तिकीट' },
+            { id: 'v18', cat: 'travel', jp: 'トイレはどこですか', kanji: 'トイレは何処ですか', romaji: 'Toire wa doko desu ka?', en: 'Where is the restroom?', mr: 'स्वच्छतागृह (टॉयलेट) कुठे आहे?' },
+
+            // Workplace / Factory Basics
+            { id: 'v19', cat: 'workplace', jp: 'しごと', kanji: '仕事', romaji: 'Shigoto', en: 'Work / Job', mr: 'काम / नोकरी' },
+            { id: 'v20', cat: 'workplace', jp: 'かいしゃ / こうじょう', kanji: '会社 / 工場', romaji: 'Kaisha / Kōjō', en: 'Company / Factory', mr: 'कंपनी / कारखाना' },
+            { id: 'v21', cat: 'workplace', jp: 'あんぜんだいいち', kanji: '安全第一', romaji: 'Anzen daiichi', en: 'Safety First', mr: 'सुरक्षा प्रथम (Safety First)' },
+            { id: 'v22', cat: 'workplace', jp: 'おつかれさまです', kanji: 'お疲れ様です', romaji: 'Otsukaresama desu', en: 'Good job / Thank you for your hard work', mr: 'तुमच्या मेहनतीबद्दल धन्यवाद (ऑफिस अभिवादन)' },
+            { id: 'v23', cat: 'workplace', jp: 'わかりました', kanji: '分かりました', romaji: 'Wakarimashita', en: 'I understood', mr: 'मला समजले' }
+        ];
+
+        const grammarPatterns = [
+            {
+                id: 'g1',
+                title: '1. [A] は [B] です (A wa B desu)',
+                meaningMr: 'मराठी अर्थ: "[A] हा/ही/हे [B] आहे." (ओळख करून देण्यासाठी)',
+                explanation: 'जपानी भाषेत <strong>は (wa)</strong> हा विषय (Topic) दर्शवतो आणि वाक्याच्या शेवटी <strong>です (desu)</strong> म्हणजे "आहे" येते.',
+                exampleJp: 'わたし は ヴァイバヴ です。',
+                exampleRomaji: 'Watashi wa Vaibhav desu.',
+                exampleMr: 'मी वैभव आहे. (I am Vaibhav.)',
+                quizPrompt: 'वाक्य पूर्ण करा: "मी विद्यार्थी (gakusei) आहे" -> Watashi ___ gakusei desu.',
+                options: ['wa (は)', 'o (を)', 'ni (に)'],
+                correct: 'wa (は)'
+            },
+            {
+                id: 'g2',
+                title: '2. [Object] を たべます (O tabemasu)',
+                meaningMr: 'मराठी अर्थ: "[वस्तू] खातो / खाते." (क्रिया दर्शवण्यासाठी)',
+                explanation: 'ज्या गोष्टीवर क्रिया होते त्यापुढे <strong>を (o)</strong> हा प्रत्यय लावतात. जसे मराठीत "भात खातो", तसेच जपानीत "Gohan o tabemasu".',
+                exampleJp: 'わたし は やさい を たべます。',
+                exampleRomaji: 'Watashi wa yasai o tabemasu.',
+                exampleMr: 'मी भाज्या खातो. (I eat vegetables.)',
+                quizPrompt: 'वाक्य पूर्ण करा: "मी पाणी (mizu) पितो (nomimasu)" -> Mizu ___ nomimasu.',
+                options: ['desu (です)', 'o (を)', 'ka (か)'],
+                correct: 'o (を)'
+            },
+            {
+                id: 'g3',
+                title: '3. [Sentence] か (Ka - प्रश्नार्थक वाक्य)',
+                meaningMr: 'मराठी अर्थ: वाक्याच्या शेवटी फक्त "का" (か) जोडल्यास प्रश्न तयार होतो!',
+                explanation: 'इंग्रजीसारखे शब्दांचे क्रम बदलण्याची गरज नाही. साध्या वाक्याच्या शेवटी <strong>か (ka)</strong> लावा.',
+                exampleJp: 'おげんき です か。',
+                exampleRomaji: 'O-genki desu ka?',
+                exampleMr: 'तुम्ही ठीक आहात का? (How are you?)',
+                quizPrompt: 'वाक्य पूर्ण करा: "हे पाणी आहे का?" -> Kore wa mizu desu ___?',
+                options: ['wa (は)', 'ka (か)', 'no (の)'],
+                correct: 'ka (か)'
+            }
+        ];
+
+        const quizQuestions = [
+            {
+                q: 'जपानी भाषेत "Good Morning" (शुभ सकाळ) ला काय म्हणतात?',
+                jpHint: 'おはようございます',
+                options: ['Konnichiwa', 'Ohayō gozaimasu', 'Sumimasen', 'Sayōnara'],
+                answer: 'Ohayō gozaimasu',
+                mrNote: 'Ohayō gozaimasu (ओहायो गोझायमासु) म्हणजे शुभ सकाळ!'
+            },
+            {
+                q: 'हे कोणते Hiragana अक्षर आहे? -> 「 あ 」',
+                jpHint: 'स्वर (Vowel)',
+                options: ['i (इ)', 'u (उ)', 'a (अ)', 'o (ओ)'],
+                answer: 'a (अ)',
+                mrNote: '「あ」 चा उच्चार मराठीतील "अ" सारखा असतो.'
+            },
+            {
+                q: 'कारखान्यात किंवा ऑफिसमध्ये "Safety First" (सुरक्षा प्रथम) साठी कोणता शब्द वापरतात?',
+                jpHint: '安全第一',
+                options: ['Anzen daiichi', 'Oishii desu', 'Densha', 'Arigatō'],
+                answer: 'Anzen daiichi',
+                mrNote: 'Anzen daiichi (आन्झेन दायइची) म्हणजे सुरक्षा प्रथम!'
+            },
+            {
+                q: '"Mizu" (みず) या जपानी शब्दाचा मराठी अर्थ काय?',
+                jpHint: '水',
+                options: ['भात (Rice)', 'पाणी (Water)', 'चहा (Tea)', 'भाजी (Vegetable)'],
+                answer: 'पाणी (Water)',
+                mrNote: 'Mizu (मिझु) म्हणजे पाणी.'
+            },
+            {
+                q: 'जपानी वाक्यात प्रश्न विचारण्यासाठी शेवटी कोणते अक्षर जोडतात?',
+                jpHint: '...? ',
+                options: ['wa (は)', 'o (を)', 'ka (か)', 'ni (に)'],
+                answer: 'ka (か)',
+                mrNote: 'वाक्याच्या शेवटी "ka" (का) जोडल्यास प्रश्न तयार होतो!'
+            }
+        ];
+
+        // ==========================================
+        // 2. STATE MANAGEMENT & LOCALSTORAGE
+        // ==========================================
+        let appState = {
+            xp: 0,
+            streak: 1,
+            lastVisit: new Date().toDateString(),
+            learnedWords: [],
+            highScore: 0,
+            kanaType: 'hiragana',
+            selectedCategory: 'all'
+        };
+
+        let quizState = {
+            currentIdx: 0,
+            score: 0,
+            answered: false
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('vaibhav_sensei_state');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                    
+                    // Streak check
+                    const today = new Date().toDateString();
+                    if (appState.lastVisit !== today) {
+                        appState.streak += 1;
+                        appState.lastVisit = today;
+                        saveState();
+                    }
+                }
+            } catch (e) {
+                console.warn('LocalStorage unavailable, using session memory.');
+            }
+            updateStatsUI();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('vaibhav_sensei_state', JSON.stringify(appState));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+            updateStatsUI();
+        }
+
+        function addXP(points, reason) {
+            appState.xp += points;
+            saveState();
+            showToast(`+${points} XP! ${reason}`, 'success');
+        }
+
+        function updateStatsUI() {
+            document.getElementById('stat-xp').textContent = appState.xp;
+            document.getElementById('stat-streak').textContent = appState.streak;
+            document.getElementById('stat-mastered').textContent = appState.learnedWords.length;
+            document.getElementById('quiz-high-score').textContent = appState.highScore;
+        }
+
+        // ==========================================
+        // 3. WEB SPEECH API (JAPANESE TTS)
+        // ==========================================
+        function speakJapanese(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('Audio not supported in this browser.', 'info');
+                return;
+            }
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ja-JP';
+            utterance.rate = 0.88; // Slightly slower for learners
+            utterance.pitch = 1.0;
+
+            // Try to select a native Japanese voice if available
+            const voices = window.speechSynthesis.getVoices();
+            const jpVoice = voices.find(v => v.lang.includes('ja') || v.lang.includes('JP'));
+            if (jpVoice) {
+                utterance.voice = jpVoice;
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Ensure voices load asynchronously in Chrome/Android
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        // ==========================================
+        // 4. UI TOAST NOTIFICATIONS (NO ALERT())
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-emerald-700' : (type === 'error' ? 'bg-crimsonJp-600' : 'bg-indigoJp-900');
+            
+            toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto border border-white/15 font-mr`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'success' ? 'fa-sparkles text-yellow-300' : 'fa-bell text-sakura-200'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // ==========================================
+        // 5. NAVIGATION TABS
+        // ==========================================
+        function switchTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`module-${tabId}`).classList.remove('hidden');
+
+            // Reset all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigoJp-900', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-indigoJp-800', 'border', 'border-creamJp-200');
+            });
+
+            // Activate clicked button
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.remove('bg-white', 'text-indigoJp-800', 'border', 'border-creamJp-200');
+            activeBtn.classList.add('bg-indigoJp-900', 'text-white', 'shadow-sm');
+        }
+
+        // ==========================================
+        // 6. MODULE 1: KANA CHART RENDERING
+        // ==========================================
+        function setKanaType(type) {
+            appState.kanaType = type;
+            const btnH = document.getElementById('btn-hiragana');
+            const btnK = document.getElementById('btn-katakana');
+            const tip = document.getElementById('kana-tip-text');
+
+            if (type === 'hiragana') {
+                btnH.className = 'px-4 py-2 rounded-lg text-sm font-bold transition bg-crimsonJp-600 text-white shadow-sm';
+                btnK.className = 'px-4 py-2 rounded-lg text-sm font-bold transition text-indigoJp-800 hover:bg-white/60';
+                tip.innerHTML = '<strong>Vaibhav Sensei Tip:</strong> <strong>Hiragana (हिरागाना)</strong> ही मूळ जपानी शब्दांसाठी आणि व्याकरणासाठी वापरली जाते. मराठी स्वरांसारखेच जपानी उच्चार खूप सोपे आहेत!';
+            } else {
+                btnK.className = 'px-4 py-2 rounded-lg text-sm font-bold transition bg-crimsonJp-600 text-white shadow-sm';
+                btnH.className = 'px-4 py-2 rounded-lg text-sm font-bold transition text-indigoJp-800 hover:bg-white/60';
+                tip.innerHTML = '<strong>Vaibhav Sensei Tip:</strong> <strong>Katakana (काताकाना)</strong> ही परदेशी शब्दांसाठी (उदा. कॉम्प्युटर, हॉटेल, किंवा तुमचे नाव - ヴァイバヴ) वापरली जाते!';
+            }
+            renderKanaGrid();
+        }
+
+        function renderKanaGrid() {
+            const grid = document.getElementById('kana-grid');
+            grid.innerHTML = '';
+
+            kanaData.forEach(item => {
+                if (!item) {
+                    const empty = document.createElement('div');
+                    empty.className = 'bg-creamJp-50/50 rounded-xl border border-dashed border-creamJp-200';
+                    grid.appendChild(empty);
+                    return;
+                }
+
+                const char = appState.kanaType === 'hiragana' ? item.h : item.k;
+                const card = document.createElement('button');
+                card.onclick = () => {
+                    speakJapanese(item.h);
+                    card.classList.add('ring-2', 'ring-crimsonJp-500', 'scale-95');
+                    setTimeout(() => card.classList.remove('ring-2', 'ring-crimsonJp-500', 'scale-95'), 250);
+                };
+
+                card.className = 'group bg-creamJp-50 hover:bg-white border border-creamJp-200 hover:border-crimsonJp-500 rounded-xl p-2.5 sm:p-4 flex flex-col items-center justify-center transition-all shadow-sm hover:shadow-md cursor-pointer relative';
+                card.innerHTML = `
+                    <span class="absolute top-1.5 right-2 text-[10px] text-gray-400 group-hover:text-crimsonJp-600 transition">
+                        <i class="fa-solid fa-volume-low"></i>
+                    </span>
+                    <span class="font-jp text-2xl sm:text-4xl font-bold text-indigoJp-900 group-hover:text-crimsonJp-600 transition">${char}</span>
+                    <span class="text-xs sm:text-sm font-bold text-gray-700 mt-1">${item.r}</span>
+                    <span class="text-[11px] sm:text-xs font-mr font-semibold text-indigoJp-700 bg-indigoJp-50 px-2 py-0.5 rounded-md mt-1">${item.mr}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 7. MODULE 2: VOCABULARY FLASHCARDS
+        // ==========================================
+        function renderVocabCategories() {
+            const container = document.getElementById('vocab-categories');
+            container.innerHTML = vocabCategories.map(cat => {
+                const isActive = appState.selectedCategory === cat.id;
+                const activeClass = isActive 
+                    ? 'bg-crimsonJp-600 text-white border-crimsonJp-600 shadow-sm' 
+                    : 'bg-creamJp-50 text-indigoJp-800 border-creamJp-200 hover:bg-creamJp-100';
+                return `
+                    <button onclick="selectVocabCategory('${cat.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition flex items-center gap-2 ${activeClass}">
+                        <i class="fa-solid ${cat.icon}"></i>
+                        <span>${cat.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectVocabCategory(catId) {
+            appState.selectedCategory = catId;
+            renderVocabCategories();
+            renderVocabCards();
+        }
+
+        function toggleLearnedWord(wordId, event) {
+            event.stopPropagation();
+            const idx = appState.learnedWords.indexOf(wordId);
+            if (idx === -1) {
+                appState.learnedWords.push(wordId);
+                addXP(10, 'नवीन शब्द शिकलात! (Subarashii!)');
+            } else {
+                appState.learnedWords.splice(idx, 1);
+                saveState();
+            }
+            renderVocabCards();
+        }
+
+        function renderVocabCards() {
+            const grid = document.getElementById('vocab-grid');
+            const hideLearned = document.getElementById('hide-learned-toggle').checked;
+
+            const filtered = vocabList.filter(item => {
+                const catMatch = appState.selectedCategory === 'all' || item.cat === appState.selectedCategory;
+                const learnedMatch = !hideLearned || !appState.learnedWords.includes(item.id);
+                return catMatch && learnedMatch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-creamJp-50 rounded-2xl border border-creamJp-200">
+                        <span class="text-4xl block mb-2">🎉</span>
+                        <p class="font-bold text-indigoJp-900 font-mr">खूप छान! तुम्ही या विभागातील सर्व शब्द शिकला आहात!</p>
+                        <p class="text-xs text-gray-500 mt-1">Uncheck "Hide Mastered Words" to review them anytime.</p>
+                    </div>
