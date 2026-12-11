@@ -110,7 +110,18 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-    </style>
+    
+/* Vaibhav Sensei readability and contrast pass */
+:root{color-scheme:light;--vs-ink:#14243d;--vs-blue:#203d68;--vs-red:#b51f2a}
+body{font-family:'Noto Sans Devanagari','Inter',sans-serif!important;font-size:18px!important;line-height:1.65!important;color:var(--vs-ink)!important;background:#f7f4ed!important}
+.font-jp{font-family:'Noto Sans JP',sans-serif!important}.font-mr{font-family:'Noto Sans Devanagari',sans-serif!important}
+.text-xs{font-size:.9rem!important}.text-sm{font-size:1rem!important}.text-base{font-size:1.12rem!important}.text-lg{font-size:1.25rem!important}.text-xl{font-size:1.45rem!important}.text-2xl{font-size:1.8rem!important}.text-3xl{font-size:2.2rem!important}.text-4xl{font-size:2.65rem!important}
+button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!important;color:#14243d!important;background:#fff!important;border-color:#b9c7d8!important}input::placeholder,textarea::placeholder{color:#5d6b7d!important;opacity:1}
+.text-gray-400,.text-gray-500,.text-gray-600{color:#4b596b!important}.text-indigoJp-100{color:#e8eff8!important}.text-indigoJp-700,.text-indigoJp-800,.text-indigoJp-900{color:#183253!important}
+.bg-indigoJp-900{background-color:#14243d!important}.bg-indigoJp-800{background-color:#203d68!important}.bg-crimsonJp-600{background-color:#b51f2a!important}.text-crimsonJp-600,.text-crimsonJp-700{color:#a51e28!important}.border-creamJp-200{border-color:#d7d0c3!important}
+#ai-response-area{font-size:1.08rem}#ai-response-area h3{font-size:clamp(1.8rem,5vw,2.5rem)!important;line-height:1.4}#ai-response-area p{font-size:1.05rem!important}
+@media(max-width:480px){body{font-size:17px!important}header h1{font-size:1.55rem!important}.text-2xl{font-size:1.55rem!important}}
+</style>
 </head>
 <body class="jp-pattern min-h-screen flex flex-col">
 
@@ -380,12 +391,12 @@
                         </div>
                         <div>
                             <h2 class="text-xl font-bold text-indigoJp-900">Ask Vaibhav Sensei AI</h2>
-                            <p class="text-xs sm:text-sm text-gray-600 font-mr">मराठी किंवा इंग्रजी वाक्य लिहा — सेन्सेई तुम्हाला ते जपानी भाषेत शिकवतील!</p>
+                            <p class="text-xs sm:text-sm text-gray-600 font-mr">मराठी, इंग्रजी किंवा Hinglish मध्ये प्रश्न विचारा. Offline Sensei Tutor उपलब्ध शब्द, वाक्ये आणि N5 grammar समजावतो.</p>
                         </div>
                     </div>
                     <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-indigoJp-50 text-indigoJp-800 px-3 py-1.5 rounded-full border border-indigoJp-100 self-start">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Polite Desu/Masu Tutor
+                        Offline Smart Japanese Tutor
                     </span>
                 </div>
 
@@ -414,7 +425,7 @@
                         onkeydown="if(event.key==='Enter') askVaibhavSensei()"
                         class="flex-grow px-4 py-3.5 rounded-xl border-2 border-creamJp-200 focus:border-indigoJp-700 focus:outline-none text-sm sm:text-base bg-creamJp-50/50 font-mr">
                     <button onclick="askVaibhavSensei()" id="ai-submit-btn" class="bg-crimsonJp-600 hover:bg-crimsonJp-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
-                        <span>Translate & Explain</span>
+                        <span>Ask Sensei</span>
                         <i class="fa-solid fa-paper-plane"></i>
                     </button>
                 </div>
@@ -1284,117 +1295,56 @@
             throw new Error('Network request failed after retries.');
         }
 
-        async function askVaibhavSensei() {
-            const inputEl = document.getElementById('ai-input');
-            const userQuery = inputEl.value.trim();
-            if (!userQuery) {
-                showToast('कृपया आधी काहीतरी टाइप करा!', 'info');
-                return;
-            }
-
-            const btn = document.getElementById('ai-submit-btn');
-            const responseArea = document.getElementById('ai-response-area');
-
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Sensei Thinking...</span>`;
-
-            responseArea.innerHTML = `
-                <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-6 text-center space-y-2">
-                    <i class="fa-solid fa-torii-gate text-3xl text-crimsonJp-600 animate-bounce"></i>
-                    <p class="font-bold text-indigoJp-900 font-mr">Vaibhav Sensei विचार करत आहेत...</p>
-                    <p class="text-xs text-gray-500">Preparing polite Desu/Masu Japanese & Marathi pronunciation...</p>
-                </div>
-            `;
-
-            const apiKey = ""; // Canvas runtime automatically supplies API key
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-            const systemPrompt = `You are 'Vaibhav Japanese Sensei', a warm, encouraging Japanese language teacher who teaches Marathi and English speakers (especially beginners preparing for JLPT N5 or working in Japan).
-When given any Marathi, Hindi/Hinglish, or English word/sentence/question:
-Translate it into natural, polite Japanese (Desu/Masu form) and provide a structured JSON response.`;
-
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            japaneseScript: { type: "STRING", description: "Natural polite Japanese using Hiragana/Katakana and basic N5 Kanji" },
-                            hiraganaOnly: { type: "STRING", description: "Full Hiragana/Katakana reading for easy reading and TTS" },
-                            romaji: { type: "STRING", description: "Clear Romaji pronunciation" },
-                            marathiPronunciation: { type: "STRING", description: "Exact pronunciation written in Marathi Devanagari script" },
-                            marathiExplanation: { type: "STRING", description: "Friendly grammar/cultural tip in Marathi explaining key words" },
-                            englishMeaning: { type: "STRING", description: "Clear English translation" }
-                        },
-                        required: ["japaneseScript", "hiraganaOnly", "romaji", "marathiPronunciation", "marathiExplanation", "englishMeaning"]
-                    }
-                }
-            };
-
-            try {
-                const response = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-                if (!rawText) throw new Error('Empty response from Sensei AI');
-                const data = JSON.parse(rawText);
-
-                const safeTtsText = data.hiraganaOnly.replace(/'/g, "\\'");
-
-                responseArea.innerHTML = `
-                    <div class="bg-gradient-to-br from-indigoJp-900 to-indigoJp-800 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-indigoJp-700 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigoJp-700">
-                            <div>
-                                <span class="text-xs uppercase tracking-wider text-sakura-200 font-bold">Vaibhav Sensei's Translation</span>
-                                <h3 class="font-jp text-2xl sm:text-3xl font-bold text-white mt-1">${data.japaneseScript}</h3>
-                                <p class="font-jp text-sm text-indigoJp-100 mt-0.5">${data.hiraganaOnly}</p>
-                            </div>
-                            <button onclick="speakJapanese('${safeTtsText}')" class="bg-crimsonJp-600 hover:bg-crimsonJp-500 text-white font-bold px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2 self-start">
-                                <i class="fa-solid fa-volume-high"></i>
-                                <span>Listen (उच्चार ऐका)</span>
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
-                                <span class="text-xs text-indigoJp-100 block">Romaji</span>
-                                <span class="font-bold text-base text-yellow-300">${data.romaji}</span>
-                            </div>
-                            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
-                                <span class="text-xs text-indigoJp-100 block font-mr">मराठी उच्चार (Marathi Pronunciation)</span>
-                                <span class="font-bold text-base font-mr text-emerald-300">${data.marathiPronunciation}</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-creamJp-50 text-indigoJp-900 rounded-xl p-4 space-y-1.5">
-                            <p class="text-xs font-bold uppercase tracking-wider text-crimsonJp-600">Sensei's Note (मराठी स्पष्टीकरण):</p>
-                            <p class="text-sm font-mr leading-relaxed">${data.marathiExplanation}</p>
-                            <p class="text-xs text-gray-500 pt-1 border-t border-creamJp-200"><strong>English:</strong> ${data.englishMeaning}</p>
-                        </div>
-                    </div>
-                `;
-
-                addXP(15, 'Sensei AI कडून नवीन वाक्य शिकलात!');
-
-            } catch (error) {
-                responseArea.innerHTML = `
-                    <div class="bg-red-50 border border-red-200 text-crimsonJp-700 rounded-2xl p-5 text-center font-mr">
-                        <i class="fa-solid fa-triangle-exclamation text-2xl mb-2"></i>
-                        <p class="font-bold">माफ करा (Sumimasen)! कनेक्शनमध्ये थोडी अडचण आली.</p>
-                        <p class="text-xs mt-1">कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.</p>
-                    </div>
-                `;
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<span>Translate & Explain</span> <i class="fa-solid fa-paper-plane"></i>`;
-            }
+        function escapeSenseiHtml(value){return String(value==null?"":value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+        const senseiOfflineLessons=[
+        {keys:["hello","नमस्कार","नमस्ते","こんにちは"],jp:"こんにちは",kana:"こんにちは",romaji:"Konnichiwa",mr:"कोन्निचिवा",meaning:"नमस्कार / शुभ दुपार",note:"こんにちは हे दिवसा नमस्कार करण्यासाठी वापरतात. सकाळी おはようございます आणि संध्याकाळी こんばんは वापरा."},
+        {keys:["good morning","शुभ सकाळ","おはよう"],jp:"おはようございます",kana:"おはようございます",romaji:"Ohayou gozaimasu",mr:"ओहायो गोजाईमास",meaning:"शुभ सकाळ (आदरपूर्वक)",note:"कामाच्या ठिकाणी वरिष्ठांना हे नम्र अभिवादन आहे."},
+        {keys:["good evening","शुभ संध्याकाळ","こんばんは"],jp:"こんばんは",kana:"こんばんは",romaji:"Konbanwa",mr:"कोम्बान्वा",meaning:"शुभ संध्याकाळ",note:"संध्याकाळी भेटल्यावर वापरा."},
+        {keys:["thank you","धन्यवाद","आभार","ありがとう"],jp:"ありがとうございます",kana:"ありがとうございます",romaji:"Arigatou gozaimasu",mr:"अरिगातो गोजाईमास",meaning:"खूप धन्यवाद",note:"ございます जोडल्याने वाक्य अधिक नम्र होते."},
+        {keys:["sorry","माफ करा","क्षमस्व","すみません"],jp:"すみません",kana:"すみません",romaji:"Sumimasen",mr:"सुमिमासेन",meaning:"माफ करा / Excuse me",note:"माफी मागण्यासाठी किंवा कोणाचे लक्ष वेधण्यासाठी वापरतात."},
+        {keys:["my name","माझे नाव","माझं नाव","name is vaibhav"],jp:"私の名前はヴァイバヴです。",kana:"わたしのなまえは ヴァイバヴ です。",romaji:"Watashi no namae wa Vaibhav desu",mr:"वाताशी नो नामाए वा वैभव देसु",meaning:"माझे नाव वैभव आहे.",note:"私 = मी, 名前 = नाव, は = विषय दाखवणारा particle (उच्चार 'वा'), です = आहे."},
+        {keys:["i am vaibhav","मी वैभव आहे","मी वैभव"],jp:"私はヴァイバヴです。",kana:"わたしは ヴァイバヴ です。",romaji:"Watashi wa Vaibhav desu",mr:"वाताशी वा वैभव देसु",meaning:"मी वैभव आहे.",note:"स्वतःची ओळख करून देताना वापरा."},
+        {keys:["water","पाणी","みず"],jp:"水をください。",kana:"みずをください。",romaji:"Mizu o kudasai",mr:"मिझु ओ कुदासाई",meaning:"कृपया पाणी द्या.",note:"水 = पाणी, を = कर्म particle, ください = कृपया द्या."},
+        {keys:["where is toilet","toilet","टॉयलेट","स्वच्छतागृह"],jp:"トイレはどこですか。",kana:"トイレはどこですか。",romaji:"Toire wa doko desu ka",mr:"तोइरे वा दोको देसु का",meaning:"टॉयलेट कुठे आहे?",note:"どこ = कुठे; ですか = आहे का? प्रश्नाच्या शेवटी か वापरतात."},
+        {keys:["i don't eat meat","मी मांस खात नाही","शाकाहारी","vegetarian","veg"],jp:"私は肉を食べません。",kana:"わたしは にくを たべません。",romaji:"Watashi wa niku o tabemasen",mr:"वाताशी वा निकु ओ तबेमासेन",meaning:"मी मांस खात नाही.",note:"食べます = खातो/खाते; 食べません = खात नाही. मासे न खाण्यासाठी 魚 (さかな) = मासे हेही सांगा."},
+        {keys:["i like japanese","जपानी शिकायला आवडते","मला जपानी आवडते"],jp:"私は日本語が好きです。",kana:"わたしは にほんごが すきです。",romaji:"Watashi wa nihongo ga suki desu",mr:"वाताशी वा निहोंगो गा सुकी देसु",meaning:"मला जपानी भाषा आवडते.",note:"日本語 = जपानी भाषा; 好きです = आवडते."},
+        {keys:["i understand","समजले","समजलं","わかりました"],jp:"分かりました。",kana:"わかりました。",romaji:"Wakarimashita",mr:"वाकारिमाशिता",meaning:"मला समजले.",note:"कामाच्या ठिकाणी सूचना समजल्यावर नम्रपणे वापरा."},
+        {keys:["i don't understand","समजत नाही","समजले नाही","わかりません"],jp:"分かりません。",kana:"わかりません。",romaji:"Wakarimasen",mr:"वाकारिमासेन",meaning:"मला समजत नाही.",note:"मदत मागण्यासाठी もう一度お願いします (कृपया पुन्हा सांगा) म्हणू शकता."},
+        {keys:["please say again","पुन्हा सांगा","もう一度"],jp:"もう一度お願いします。",kana:"もういちど おねがいします。",romaji:"Mou ichido onegaishimasu",mr:"मो इचिदो ओनेगाईशिमास",meaning:"कृपया पुन्हा एकदा सांगा.",note:"वेगाने बोललेले समजले नाही तर हे वाक्य उपयोगी आहे."},
+        {keys:["good job","कामाबद्दल धन्यवाद","おつかれ"],jp:"お疲れ様です。",kana:"おつかれさまです。",romaji:"Otsukaresama desu",mr:"ओत्सुकारेसामा देसु",meaning:"तुमच्या मेहनतीबद्दल धन्यवाद / छान काम",note:"जपानी कामाच्या ठिकाणी सहकाऱ्यांना भेटताना वापरले जाते."},
+        {keys:["safety first","सुरक्षा प्रथम","安全第一"],jp:"安全第一",kana:"あんぜんだいいち",romaji:"Anzen daiichi",mr:"आन्झेन दाइइची",meaning:"सुरक्षा प्रथम",note:"安全 = सुरक्षा; 第一 = प्रथम. कारखान्यातील महत्त्वाचा संदेश."},
+        {keys:["how are you","कसे आहात","कसा आहेस"],jp:"お元気ですか。",kana:"おげんきですか。",romaji:"Ogenki desu ka",mr:"ओगेन्की देसु का",meaning:"तुम्ही कसे आहात?",note:"元気 = तब्येत/उत्साह; ですか = आहात का?"}
+        ];
+        function buildSenseiAnswer(query){
+            const q=query.toLocaleLowerCase().replace(/[?!。、,.]/g," ").replace(/\s+/g," ").trim();
+            const lesson=senseiOfflineLessons.find(item=>item.keys.some(key=>q.includes(key.toLocaleLowerCase())));
+            if(lesson)return lesson;
+            if(/hiragana|हिरागाना|ひらがな/i.test(q))return {jp:"ひらがな",kana:"あ い う え お",romaji:"Hiragana",mr:"हिरागाना",meaning:"जपानी भाषेची मूलभूत लिपी",note:"हिरागाना ही जपानी मूळ शब्द आणि grammar endings लिहिण्यासाठी वापरतात. आधी あいうえお (अ, इ, उ, ए, ओ) शिका."};
+            if(/katakana|काताकाना|カタカナ/i.test(q))return {jp:"カタカナ",kana:"ア イ ウ エ オ",romaji:"Katakana",mr:"काताकाना",meaning:"परदेशी शब्द लिहिण्याची जपानी लिपी",note:"उदा. コーヒー (koohii) = कॉफी. रोज ५ अक्षरे वाचा आणि लिहा."};
+            if(/kanji|कांजी|कान्जी|漢字/i.test(q))return {jp:"漢字",kana:"かんじ",romaji:"Kanji",mr:"कान्जी",meaning:"अर्थ दर्शवणारी जपानी अक्षरे",note:"सुरुवातीला रोज ३ सोपे N5 Kanji शिका: 日 = दिवस/सूर्य, 月 = चंद्र/महिना, 人 = व्यक्ती."};
+            if(/desu|です|ですか/i.test(q))return {jp:"です",kana:"です",romaji:"Desu",mr:"देस",meaning:"नम्र वाक्याचा शेवट; साधारण 'आहे/आहात'",note:"उदा. 私は学生です。= मी विद्यार्थी आहे. प्रश्नासाठी ですか वापरतात."};
+            if(/masu|ます|ません/i.test(q))return {jp:"食べます / 食べません",kana:"たべます / たべません",romaji:"Tabemasu / Tabemasen",mr:"तबेमास / तबेमासेन",meaning:"खातो/खाते / खात नाही",note:"ます हे नम्र सकारात्मक क्रियापद रूप आहे; ません हे नम्र नकारात्मक रूप आहे."};
+            if(/particle は|は particle|は चा|wa particle/i.test(q))return {jp:"私は学生です。",kana:"わたしは がくせいです。",romaji:"Watashi wa gakusei desu",mr:"वाताशी वा गाकुसेई देसु",meaning:"मी विद्यार्थी आहे.",note:"は हा topic particle आहे. लिहिताना は, पण particle म्हणून वापरल्यावर उच्चार 'वा' होतो."};
+            if(/अभ्यास|study plan|कसे शिक|कसा शिक/i.test(q))return {jp:"あ い う え お",kana:"あ い う え お",romaji:"A I U E O",mr:"अ, इ, उ, ए, ओ",meaning:"आजचा पहिला ५-अक्षरी सराव",note:"१) प्रत्येक अक्षर ५ वेळा लिहा. २) उच्चार ऐका. ३) झाकून आठवून लिहा. ४) उद्या उजळणी करा."};
+            return {jp:"もう一度お願いします。",kana:"もういちど おねがいします。",romaji:"Mou ichido onegaishimasu",mr:"मो इचिदो ओनेगाईशिमास",meaning:"कृपया पुन्हा एकदा सांगा.",note:"हा प्रश्न Offline Sensei च्या तयार N5 धड्यांमध्ये सापडला नाही. अभिवादन, शाकाहारी जेवण, प्रवास, Toyota workplace, Hiragana/Katakana/Kanji आणि Desu/Masu grammar बद्दल विचारा. कोणतेही नवीन वाक्य भाषांतर करण्यासाठी सुरक्षित online AI backend आवश्यक आहे."};
+        }
+        async function askVaibhavSensei(){
+            const inputEl=document.getElementById('ai-input'),userQuery=inputEl.value.trim();
+            if(!userQuery){showToast('कृपया आधी प्रश्न लिहा.','info');inputEl.focus();return;}
+            const btn=document.getElementById('ai-submit-btn'),area=document.getElementById('ai-response-area');
+            btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> <span>Sensei विचार करत आहेत...</span>';
+            area.innerHTML='<div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-5 text-center"><p class="font-bold text-indigoJp-900">वैभव सेन्सेई उत्तर तयार करत आहेत...</p></div>';
+            try{
+                await new Promise(resolve=>setTimeout(resolve,180));
+                const data=buildSenseiAnswer(userQuery),safeKana=escapeSenseiHtml(data.kana);
+                area.innerHTML='<article class="bg-gradient-to-br from-indigoJp-900 to-indigoJp-800 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-indigoJp-700 space-y-4">'+
+                '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigoJp-700"><div><span class="text-sm uppercase tracking-wider text-sakura-200 font-bold">Vaibhav Sensei • Japanese</span><h3 class="font-jp text-3xl sm:text-4xl font-bold text-white mt-2">'+escapeSenseiHtml(data.jp)+'</h3><p class="font-jp text-xl text-indigoJp-100 mt-2">'+safeKana+'</p></div>'+
+                '<button onclick="speakJapanese(\''+safeKana.replace(/'/g,"\\'")+'\')" class="bg-crimsonJp-600 hover:bg-crimsonJp-500 text-white font-bold px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2"><i class="fa-solid fa-volume-high"></i><span>उच्चार ऐका</span></button></div>'+
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="bg-white/10 rounded-xl p-4 border border-white/10"><span class="text-sm text-indigoJp-100 block">Romaji</span><span class="font-bold text-xl text-yellow-300">'+escapeSenseiHtml(data.romaji)+'</span></div><div class="bg-white/10 rounded-xl p-4 border border-white/10"><span class="text-sm text-indigoJp-100 block">मराठी उच्चार</span><span class="font-bold text-xl font-mr text-emerald-300">'+escapeSenseiHtml(data.mr)+'</span></div></div>'+
+                '<div class="bg-creamJp-50 text-indigoJp-900 rounded-xl p-4 space-y-2"><p class="text-base font-bold text-crimsonJp-600">अर्थ: '+escapeSenseiHtml(data.meaning)+'</p><p class="text-base font-mr leading-relaxed">'+escapeSenseiHtml(data.note)+'</p></div><p class="text-xs text-indigoJp-100">Offline Sensei Tutor • N5 धडे • इंटरनेट/API key शिवाय चालतो</p></article>';
+                addXP(5,'Sensei सोबत सराव केल्याबद्दल +5 XP!');
+            }catch(error){area.innerHTML='<div class="bg-red-50 border border-red-200 text-red-800 rounded-2xl p-5 font-mr">उत्तर तयार करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.</div>';}
+            finally{btn.disabled=false;btn.innerHTML='<span>Ask Sensei</span> <i class="fa-solid fa-paper-plane"></i>';}
         }
 
         // ==========================================
