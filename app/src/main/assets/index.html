@@ -10,8 +10,6 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Vaibhav Sensei">
-    <link id="pwa-manifest-link" rel="manifest" href="">
-    <link id="apple-touch-icon-link" rel="apple-touch-icon" href="">
     
     <!-- Google Fonts: Inter, Noto Sans JP, Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -441,12 +439,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- MODULE 6: INSTALL APP / ADD TO HOME SCREEN GUIDE          -->
-        <!-- ========================================================= -->
-
-
-    </main>
+</main>
 
     <!-- Footer -->
     <footer class="bg-indigoJp-900 text-indigoJp-100 py-5 mt-12 border-t border-indigoJp-800">
@@ -1476,65 +1469,14 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
             }
         }
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-            const badge = document.getElementById('pwa-install-badge');
-            if (badge) {
-                badge.textContent = 'Ready to Install';
-                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 self-start sm:self-center';
-            }
-        });
-
-        window.addEventListener('appinstalled', () => {
-            deferredInstallPrompt = null;
-            showToast('Vaibhav Japanese Sensei अ‍ॅप यशस्वीरित्या इन्स्टॉल झाले!', 'success');
-        });
-
         window.addEventListener('online', updateConnectionBadge);
         window.addEventListener('offline', updateConnectionBadge);
-
-        async function handleInstallClick() {
-            if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                const choiceResult = await deferredInstallPrompt.userChoice;
-                if (choiceResult.outcome === 'accepted') {
-                    showToast('अ‍ॅप इन्स्टॉलेशन सुरू झाले आहे!', 'success');
-                } else {
-                    showToast('तुम्ही कधीही "Get App" टॅबवरून इन्स्टॉल करू शकता.', 'info');
-                }
-                deferredInstallPrompt = null;
-                return;
-            }
-
-            switchTab('install');
-            showToast('तुमच्या डिव्हाइसनुसार (Android / iPhone / Desktop) पायऱ्या खाली दिल्या आहेत.', 'info');
-        }
-
-        function downloadStandaloneHtml() {
-            try {
-                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'vaibhav-japanese-sensei.html';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
-                showToast('vaibhav-japanese-sensei.html फाइल डाउनलोड झाली!', 'success');
-            } catch (e) {
-                showToast('डाउनलोड करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.', 'error');
-            }
-        }
 
         // ==========================================
         // 12. INITIALIZATION
         // ==========================================
         window.onload = function () {
             loadState();
-            setupPwaManifest();
             registerServiceWorker();
             updateConnectionBadge();
             renderKanaGrid();
