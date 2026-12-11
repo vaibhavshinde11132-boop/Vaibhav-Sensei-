@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaibhav Japanese Sensei | वैभव जपानी सेन्सेई</title>
+    <title>Vaibhav Sensei | वैभव जपानी सेन्सेई</title>
 
     <!-- PWA Meta Tags & Dynamic Manifest Link -->
     <meta name="theme-color" content="#132036">
@@ -136,10 +136,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <!-- Brand Title -->
                 <div class="flex items-center gap-3.5">
-                    <div class="w-14 h-14 rounded-2xl bg-crimsonJp-600 flex flex-col items-center justify-center shadow-md border-2 border-creamJp-100 shrink-0">
-                        <span class="font-jp font-black text-2xl leading-none text-white">先生</span>
-                        <span class="text-[10px] font-bold tracking-widest uppercase text-sakura-100 mt-0.5">SENSEI</span>
-                    </div>
+                    <img src="profile-vaibhav.jpg" alt="Vaibhav Sensei" class="w-16 h-16 rounded-full object-cover object-center shadow-lg border-2 border-creamJp-100 shrink-0" />
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
@@ -155,10 +152,7 @@
 
                 <!-- Gamification & Progress Tracker -->
                 <div class="flex flex-wrap items-center gap-3 sm:gap-4 bg-indigoJp-800/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-indigoJp-700 self-start md:self-auto">
-                    <button onclick="handleInstallClick()" id="header-install-btn" class="bg-crimsonJp-600 hover:bg-crimsonJp-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-md transition flex items-center gap-2 border border-white/15">
-                        <i class="fa-solid fa-download"></i>
-                        <span class="font-mr">Install App (अ‍ॅप डाउनलोड)</span>
-                    </button>
+
                     <div class="h-8 w-[1px] bg-indigoJp-700 hidden sm:block"></div>
                     <div class="flex items-center gap-2" title="Daily Streak">
                         <div class="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg">
@@ -232,10 +226,7 @@
                     <i class="fa-solid fa-wand-magic-sparkles text-crimsonJp-600"></i>
                     <span>5. AI Sensei Doubt Solver</span>
                 </button>
-                <button onclick="switchTab('install')" id="tab-btn-install" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
-                    <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i>
-                    <span>6. Get App (अ‍ॅप इन्स्टॉल)</span>
-                </button>
+
             </div>
         </div>
     </nav>
@@ -442,112 +433,7 @@
         <!-- ========================================================= -->
         <!-- MODULE 6: INSTALL APP / ADD TO HOME SCREEN GUIDE          -->
         <!-- ========================================================= -->
-        <section id="module-install" class="module-section hidden space-y-6">
-            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-creamJp-200 max-w-4xl mx-auto space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-creamJp-200">
-                    <div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-indigoJp-900 flex items-center gap-2">
-                            <span>Install Vaibhav Japanese Sensei App</span>
-                            <span class="text-sm font-mr font-semibold bg-emerald-100 text-emerald-800 px-3 py-0.5 rounded-full">अ‍ॅप इन्स्टॉल करा</span>
-                        </h2>
-                        <p class="text-sm text-gray-600 mt-1 font-mr">
-                            होम स्क्रीनवर अ‍ॅपसारखे इन्स्टॉल करा आणि ऑफलाइन (Kana, Vocab, Grammar, Quiz) सराव सुरू ठेवा!
-                        </p>
-                    </div>
-                    <button onclick="handleInstallClick()" id="guide-install-btn" class="bg-crimsonJp-600 hover:bg-crimsonJp-700 text-white font-bold px-5 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
-                        <i class="fa-solid fa-download"></i>
-                        <span>Install Now / Show Guide</span>
-                    </button>
-                </div>
 
-                <!-- Offline Status & PWA Capability Banner -->
-                <div id="pwa-status-banner" class="bg-indigoJp-50 border-l-4 border-indigoJp-700 p-4 rounded-r-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-start gap-3">
-                        <i class="fa-solid fa-wifi text-indigoJp-700 mt-1" id="connection-status-icon"></i>
-                        <div class="text-xs sm:text-sm text-indigoJp-900 font-mr">
-                            <strong id="connection-status-text">Online Mode:</strong> Kana, Flashcards, Grammar, आणि Quiz ऑफलाइन देखील चालतात. (AI Sensei साठी इंटरनेट आवश्यक आहे.)
-                        </div>
-                    </div>
-                    <span id="pwa-install-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-white text-indigoJp-800 border border-indigoJp-100 self-start sm:self-center">
-                        PWA Ready
-                    </span>
-                </div>
-
-                <!-- Device Instructions Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- Android Chrome -->
-                    <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-5 space-y-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg">
-                                <i class="fa-brands fa-android"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-indigoJp-900">Android (Chrome)</h3>
-                                <span class="text-xs text-emerald-700 font-semibold font-mr">अँड्रॉइड फोन</span>
-                            </div>
-                        </div>
-                        <ol class="text-xs sm:text-sm text-gray-700 space-y-2 list-decimal list-inside font-mr leading-relaxed">
-                            <li>वरील <strong>"Install App"</strong> बटणावर क्लिक करा किंवा Chrome च्या उजव्या कोपऱ्यातील <strong>तीन टिंबे (⋮)</strong> दाबा.</li>
-                            <li><strong>"Add to Home screen"</strong> किंवा <strong>"Install app"</strong> निवडा.</li>
-                            <li><strong>"Install"</strong> दाबा — तुमचे अ‍ॅप होम स्क्रीनवर येईल!</li>
-                        </ol>
-                    </div>
-
-                    <!-- iPhone Safari -->
-                    <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-5 space-y-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-xl bg-indigoJp-900 text-white flex items-center justify-center text-lg">
-                                <i class="fa-brands fa-apple"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-indigoJp-900">iPhone / iPad (Safari)</h3>
-                                <span class="text-xs text-indigoJp-700 font-semibold font-mr">आयफोन / आयपॅड</span>
-                            </div>
-                        </div>
-                        <ol class="text-xs sm:text-sm text-gray-700 space-y-2 list-decimal list-inside font-mr leading-relaxed">
-                            <li>Safari ब्राउझरमध्ये खालच्या किंवा वरच्या <strong>Share</strong> बटणावर (<i class="fa-solid fa-arrow-up-from-bracket"></i>) क्लिक करा.</li>
-                            <li>खाली स्क्रोल करून <strong>"Add to Home Screen"</strong> निवडा.</li>
-                            <li>उजव्या कोपऱ्यातील <strong>"Add"</strong> दाबा — होम स्क्रीनवरून थेट अ‍ॅप उघडा.</li>
-                        </ol>
-                    </div>
-
-                    <!-- Desktop Chrome / Edge -->
-                    <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-5 space-y-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-xl bg-crimsonJp-600 text-white flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-desktop"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-indigoJp-900">Desktop (Chrome / Edge)</h3>
-                                <span class="text-xs text-crimsonJp-700 font-semibold font-mr">लॅपटॉप / कॉम्प्युटर</span>
-                            </div>
-                        </div>
-                        <ol class="text-xs sm:text-sm text-gray-700 space-y-2 list-decimal list-inside font-mr leading-relaxed">
-                            <li>अ‍ॅड्रेस बारच्या उजव्या बाजूला दिसणाऱ्या <strong>Install (<i class="fa-solid fa-download"></i>)</strong> आयकॉनवर क्लिक करा.</li>
-                            <li>किंवा ब्राउझर मेनूमधून <strong>"Cast, save, and share" → "Install page as app"</strong> निवडा.</li>
-                            <li>स्वतंत्र विंडोमध्ये Vaibhav Japanese Sensei वापरता येईल.</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <!-- Standalone HTML File Download Helper -->
-                <div class="bg-indigoJp-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <h4 class="font-bold text-base flex items-center gap-2">
-                            <i class="fa-solid fa-file-code text-sakura-200"></i>
-                            <span>Save Standalone App File (.html)</span>
-                        </h4>
-                        <p class="text-xs sm:text-sm text-indigoJp-100 font-mr">
-                            कॉम्प्युटर किंवा फोनमध्ये हा अ‍ॅप फाइल म्हणून सेव्ह करायचा असल्यास खालील बटणावरून डाउनलोड करा.
-                        </p>
-                    </div>
-                    <button onclick="downloadStandaloneHtml()" class="bg-white text-indigoJp-900 hover:bg-creamJp-100 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0">
-                        <i class="fa-solid fa-floppy-disk text-crimsonJp-600"></i>
-                        <span>Download HTML File</span>
-                    </button>
-                </div>
-            </div>
-        </section>
 
     </main>
 
