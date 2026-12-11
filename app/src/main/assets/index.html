@@ -998,3 +998,572 @@
                         <p class="font-bold text-indigoJp-900 font-mr">खूप छान! तुम्ही या विभागातील सर्व शब्द शिकला आहात!</p>
                         <p class="text-xs text-gray-500 mt-1">Uncheck "Hide Mastered Words" to review them anytime.</p>
                     </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const isLearned = appState.learnedWords.includes(item.id);
+                return `
+                    <div class="perspective-1000 h-60 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+                        <div class="card-inner relative w-full h-full transform-style-3d">
+                            
+                            <!-- FRONT OF CARD -->
+                            <div class="absolute inset-0 backface-hidden bg-creamJp-50 border-2 ${isLearned ? 'border-emerald-400' : 'border-creamJp-200'} rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigoJp-100 text-indigoJp-800">
+                                        ${item.cat}
+                                    </span>
+                                    <button onclick="event.stopPropagation(); speakJapanese('${item.jp}')" class="w-9 h-9 rounded-full bg-crimsonJp-600 hover:bg-crimsonJp-700 text-white flex items-center justify-center shadow-sm transition" title="Listen Pronunciation">
+                                        <i class="fa-solid fa-volume-high text-sm"></i>
+                                    </button>
+                                </div>
+
+                                <div class="text-center my-auto">
+                                    <p class="font-jp text-xl sm:text-2xl font-bold text-indigoJp-900 leading-snug">${item.jp}</p>
+                                    <p class="font-jp text-xs text-gray-500 mt-1">${item.kanji}</p>
+                                    <p class="text-sm font-semibold text-crimsonJp-600 mt-2">${item.romaji}</p>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-2 border-t border-creamJp-200 text-xs text-gray-500">
+                                    <span><i class="fa-solid fa-rotate mr-1"></i> Tap to flip</span>
+                                    <button onclick="toggleLearnedWord('${item.id}', event)" class="px-2.5 py-1 rounded-lg font-semibold transition flex items-center gap-1 ${isLearned ? 'bg-emerald-600 text-white' : 'bg-white text-gray-700 border border-gray-300 hover:bg-emerald-50'}">
+                                        <i class="fa-solid ${isLearned ? 'fa-check' : 'fa-plus'}"></i>
+                                        <span>${isLearned ? 'Mastered' : 'Mark Learned'}</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- BACK OF CARD -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigoJp-900 text-white rounded-2xl p-5 flex flex-col justify-between shadow-md border-2 border-indigoJp-700">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-sakura-200 font-semibold">Meaning (अर्थ)</span>
+                                    <button onclick="event.stopPropagation(); speakJapanese('${item.jp}')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </div>
+
+                                <div class="text-center my-auto space-y-2">
+                                    <p class="text-lg sm:text-xl font-bold font-mr text-yellow-300 leading-snug">${item.mr}</p>
+                                    <p class="text-sm text-indigoJp-100">${item.en}</p>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-2 border-t border-indigoJp-700 text-xs">
+                                    <span class="text-indigoJp-100"><i class="fa-solid fa-rotate mr-1"></i> Flip back</span>
+                                    <button onclick="toggleLearnedWord('${item.id}', event)" class="px-2.5 py-1 rounded-lg font-semibold transition ${isLearned ? 'bg-emerald-500 text-white' : 'bg-white/15 text-white hover:bg-white/25'}">
+                                        ${isLearned ? '✓ Mastered' : '+ Mark Learned'}
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 8. MODULE 3: GRAMMAR BUILDER
+        // ==========================================
+        function renderGrammar() {
+            const container = document.getElementById('grammar-list');
+            container.innerHTML = grammarPatterns.map((g, idx) => `
+                <div class="bg-creamJp-50 rounded-2xl p-5 border border-creamJp-200 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-indigoJp-900 font-jp">${g.title}</h3>
+                        <span class="text-xs font-bold bg-crimsonJp-600 text-white px-3 py-1 rounded-full self-start font-mr">${g.meaningMr}</span>
+                    </div>
+                    <p class="text-sm text-gray-700 font-mr leading-relaxed">${g.explanation}</p>
+                    
+                    <!-- Example Box -->
+                    <div class="bg-white rounded-xl p-4 border border-creamJp-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="font-jp text-lg font-bold text-indigoJp-900">${g.exampleJp}</p>
+                            <p class="text-xs font-semibold text-crimsonJp-600">${g.exampleRomaji}</p>
+                            <p class="text-sm text-gray-700 font-mr mt-1">${g.exampleMr}</p>
+                        </div>
+                        <button onclick="speakJapanese('${g.exampleJp}')" class="bg-indigoJp-50 hover:bg-indigoJp-100 text-indigoJp-900 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 self-start sm:self-center transition">
+                            <i class="fa-solid fa-volume-high text-crimsonJp-600"></i>
+                            <span>Listen</span>
+                        </button>
+                    </div>
+
+                    <!-- Mini Interactive Fill-in-the-blank -->
+                    <div class="bg-indigoJp-900 text-white rounded-xl p-4">
+                        <p class="text-xs uppercase tracking-wider text-sakura-200 font-bold mb-1">Quick Practice (सराव):</p>
+                        <p class="text-sm font-mr mb-3">${g.quizPrompt}</p>
+                        <div class="flex flex-wrap gap-2" id="grammar-opts-${g.id}">
+                            ${g.options.map(opt => `
+                                <button onclick="checkGrammarBlank('${g.id}', '${opt}', '${g.correct}')" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-semibold transition border border-white/15">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkGrammarBlank(grammarId, selected, correct) {
+            const container = document.getElementById(`grammar-opts-${grammarId}`);
+            if (selected === correct) {
+                container.innerHTML = `<div class="text-emerald-300 font-bold text-sm font-mr flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> बरोबर उत्तर! (${correct}) — Sugoi!</div>`;
+                addXP(15, 'व्याकरण सराव पूर्ण!');
+            } else {
+                showToast(`चूक! पुन्हा प्रयत्न करा. (Hint: ${correct} तपासून पहा)`, 'error');
+            }
+        }
+
+        // ==========================================
+        // 9. MODULE 4: INTERACTIVE QUIZ
+        // ==========================================
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            
+            if (quizState.currentIdx >= quizQuestions.length) {
+                // Update High Score
+                if (quizState.score > appState.highScore) {
+                    appState.highScore = quizState.score;
+                    saveState();
+                }
+
+                const message = quizState.score >= 4 
+                    ? 'Sugoi! खूपच छान! तुमची जपानी प्रगती अप्रतिम आहे!' 
+                    : 'Ganbatte! चांगला प्रयत्न! आणखी सराव करूया.';
+
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="w-20 h-20 rounded-full bg-amber-100 text-amber-500 flex items-center justify-center text-4xl mx-auto shadow-inner">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-indigoJp-900">Quiz Completed!</h3>
+                        <p class="text-3xl font-black text-crimsonJp-600">${quizState.score} / ${quizQuestions.length}</p>
+                        <p class="text-base font-mr font-semibold text-gray-700 max-w-md mx-auto">${message}</p>
+                        <button onclick="restartQuiz()" class="mt-4 bg-indigoJp-900 hover:bg-indigoJp-800 text-white font-bold px-6 py-3 rounded-xl shadow-md transition inline-flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Try Again (पुन्हा खेळा)</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[quizState.currentIdx];
+            container.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-500">
+                        <span>Question ${quizState.currentIdx + 1} of ${quizQuestions.length}</span>
+                        <span>Current Score: ${quizState.score}</span>
+                    </div>
+                    <div class="w-full bg-creamJp-200 h-2 rounded-full overflow-hidden">
+                        <div class="bg-crimsonJp-600 h-full transition-all duration-300" style="width: ${((quizState.currentIdx) / quizQuestions.length) * 100}%"></div>
+                    </div>
+
+                    <div class="bg-creamJp-50 p-5 rounded-2xl border border-creamJp-200">
+                        <p class="text-base sm:text-lg font-bold text-indigoJp-900 font-mr">${q.q}</p>
+                        <div class="mt-2 inline-flex items-center gap-2 bg-white px-3 py-1 rounded-lg border border-creamJp-200">
+                            <span class="font-jp font-bold text-crimsonJp-600">${q.jpHint}</span>
+                            <button onclick="speakJapanese('${q.jpHint}')" class="text-indigoJp-700 hover:text-crimsonJp-600">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="quiz-options">
+                        ${q.options.map(opt => `
+                            <button onclick="handleQuizAnswer(this, '${opt}')" class="quiz-opt-btn text-left p-4 rounded-xl border-2 border-creamJp-200 hover:border-indigoJp-700 bg-white font-semibold text-indigoJp-900 transition flex items-center justify-between">
+                                <span>${opt}</span>
+                                <i class="fa-regular fa-circle text-gray-300"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="quiz-feedback" class="hidden rounded-xl p-4 font-mr text-sm"></div>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(btn, selected) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+
+            const q = quizQuestions[quizState.currentIdx];
+            const isCorrect = selected === q.answer;
+            const feedback = document.getElementById('quiz-feedback');
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent.trim() === q.answer) {
+                    b.classList.remove('border-creamJp-200');
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                }
+            });
+
+            if (isCorrect) {
+                quizState.score += 1;
+                addXP(20, 'बरोबर उत्तर! (Sugoi!)');
+                feedback.className = 'rounded-xl p-4 font-mr text-sm bg-emerald-100 text-emerald-900 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                feedback.innerHTML = `
+                    <div><strong>Sugoi! खूप छान!</strong> ${q.mrNote}</div>
+                    <button onclick="nextQuizQuestion()" class="bg-emerald-700 text-white px-4 py-2 rounded-lg font-bold text-xs shrink-0">Next Question →</button>
+                `;
+            } else {
+                btn.classList.remove('border-creamJp-200');
+                btn.classList.add('border-crimsonJp-600', 'bg-red-50', 'text-crimsonJp-700');
+                feedback.className = 'rounded-xl p-4 font-mr text-sm bg-red-100 text-red-900 border border-red-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                feedback.innerHTML = `
+                    <div><strong>काळजी करू नका!</strong> बरोबर उत्तर <strong>${q.answer}</strong> आहे. ${q.mrNote}</div>
+                    <button onclick="nextQuizQuestion()" class="bg-crimsonJp-600 text-white px-4 py-2 rounded-lg font-bold text-xs shrink-0">Next Question →</button>
+                `;
+            }
+            feedback.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            quizState.currentIdx += 1;
+            quizState.answered = false;
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            quizState = { currentIdx: 0, score: 0, answered: false };
+            renderQuiz();
+        }
+
+        // ==========================================
+        // 10. MODULE 5: AI SENSEI DOUBT SOLVER (GEMINI API)
+        // ==========================================
+        function setAiPrompt(text) {
+            const input = document.getElementById('ai-input');
+            input.value = text;
+            input.focus();
+        }
+
+        async function fetchWithRetry(url, options, maxRetries = 4) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (res.ok) return res;
+                    if (res.status !== 429 && res.status < 500) return res;
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                }
+                await new Promise(r => setTimeout(r, delay));
+                delay *= 2;
+            }
+            throw new Error('Network request failed after retries.');
+        }
+
+        async function askVaibhavSensei() {
+            const inputEl = document.getElementById('ai-input');
+            const userQuery = inputEl.value.trim();
+            if (!userQuery) {
+                showToast('कृपया आधी काहीतरी टाइप करा!', 'info');
+                return;
+            }
+
+            const btn = document.getElementById('ai-submit-btn');
+            const responseArea = document.getElementById('ai-response-area');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Sensei Thinking...</span>`;
+
+            responseArea.innerHTML = `
+                <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-6 text-center space-y-2">
+                    <i class="fa-solid fa-torii-gate text-3xl text-crimsonJp-600 animate-bounce"></i>
+                    <p class="font-bold text-indigoJp-900 font-mr">Vaibhav Sensei विचार करत आहेत...</p>
+                    <p class="text-xs text-gray-500">Preparing polite Desu/Masu Japanese & Marathi pronunciation...</p>
+                </div>
+            `;
+
+            const apiKey = ""; // Canvas runtime automatically supplies API key
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `You are 'Vaibhav Japanese Sensei', a warm, encouraging Japanese language teacher who teaches Marathi and English speakers (especially beginners preparing for JLPT N5 or working in Japan).
+When given any Marathi, Hindi/Hinglish, or English word/sentence/question:
+Translate it into natural, polite Japanese (Desu/Masu form) and provide a structured JSON response.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            japaneseScript: { type: "STRING", description: "Natural polite Japanese using Hiragana/Katakana and basic N5 Kanji" },
+                            hiraganaOnly: { type: "STRING", description: "Full Hiragana/Katakana reading for easy reading and TTS" },
+                            romaji: { type: "STRING", description: "Clear Romaji pronunciation" },
+                            marathiPronunciation: { type: "STRING", description: "Exact pronunciation written in Marathi Devanagari script" },
+                            marathiExplanation: { type: "STRING", description: "Friendly grammar/cultural tip in Marathi explaining key words" },
+                            englishMeaning: { type: "STRING", description: "Clear English translation" }
+                        },
+                        required: ["japaneseScript", "hiraganaOnly", "romaji", "marathiPronunciation", "marathiExplanation", "englishMeaning"]
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithRetry(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (!rawText) throw new Error('Empty response from Sensei AI');
+                const data = JSON.parse(rawText);
+
+                const safeTtsText = data.hiraganaOnly.replace(/'/g, "\\'");
+
+                responseArea.innerHTML = `
+                    <div class="bg-gradient-to-br from-indigoJp-900 to-indigoJp-800 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-indigoJp-700 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigoJp-700">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-sakura-200 font-bold">Vaibhav Sensei's Translation</span>
+                                <h3 class="font-jp text-2xl sm:text-3xl font-bold text-white mt-1">${data.japaneseScript}</h3>
+                                <p class="font-jp text-sm text-indigoJp-100 mt-0.5">${data.hiraganaOnly}</p>
+                            </div>
+                            <button onclick="speakJapanese('${safeTtsText}')" class="bg-crimsonJp-600 hover:bg-crimsonJp-500 text-white font-bold px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2 self-start">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>Listen (उच्चार ऐका)</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                                <span class="text-xs text-indigoJp-100 block">Romaji</span>
+                                <span class="font-bold text-base text-yellow-300">${data.romaji}</span>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                                <span class="text-xs text-indigoJp-100 block font-mr">मराठी उच्चार (Marathi Pronunciation)</span>
+                                <span class="font-bold text-base font-mr text-emerald-300">${data.marathiPronunciation}</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-creamJp-50 text-indigoJp-900 rounded-xl p-4 space-y-1.5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-crimsonJp-600">Sensei's Note (मराठी स्पष्टीकरण):</p>
+                            <p class="text-sm font-mr leading-relaxed">${data.marathiExplanation}</p>
+                            <p class="text-xs text-gray-500 pt-1 border-t border-creamJp-200"><strong>English:</strong> ${data.englishMeaning}</p>
+                        </div>
+                    </div>
+                `;
+
+                addXP(15, 'Sensei AI कडून नवीन वाक्य शिकलात!');
+
+            } catch (error) {
+                responseArea.innerHTML = `
+                    <div class="bg-red-50 border border-red-200 text-crimsonJp-700 rounded-2xl p-5 text-center font-mr">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl mb-2"></i>
+                        <p class="font-bold">माफ करा (Sumimasen)! कनेक्शनमध्ये थोडी अडचण आली.</p>
+                        <p class="text-xs mt-1">कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.</p>
+                    </div>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>Translate & Explain</span> <i class="fa-solid fa-paper-plane"></i>`;
+            }
+        }
+
+        // ==========================================
+        // 11. INITIALIZATION
+        // ==========================================
+        // 11. PWA MANIFEST, SERVICE WORKER & INSTALL LOGIC
+        // ==========================================
+        let deferredInstallPrompt = null;
+
+        function createAppIconDataUrl(size = 192) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Indigo background
+            ctx.fillStyle = '#132036';
+            ctx.fillRect(0, 0, size, size);
+
+            // Crimson circle badge
+            ctx.fillStyle = '#bc2b2d';
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, size * 0.38, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Kanji "先生" in center
+            ctx.fillStyle = '#fdfbf7';
+            ctx.font = `bold ${Math.round(size * 0.28)}px "Noto Sans JP", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('先生', size / 2, size * 0.52);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function setupPwaManifest() {
+            try {
+                const icon192 = createAppIconDataUrl(192);
+                const icon512 = createAppIconDataUrl(512);
+
+                const appleIconLink = document.getElementById('apple-touch-icon-link');
+                if (appleIconLink) appleIconLink.href = icon192;
+
+                const manifestObj = {
+                    name: 'Vaibhav Japanese Sensei | वैभव जपानी सेन्सेई',
+                    short_name: 'Vaibhav Sensei',
+                    description: 'Learn Japanese (Hiragana, Katakana, JLPT N5 Vocab, Grammar, Quiz & AI Sensei) with Marathi & English support.',
+                    start_url: './',
+                    display: 'standalone',
+                    background_color: '#fdfbf7',
+                    theme_color: '#132036',
+                    orientation: 'portrait-primary',
+                    icons: [
+                        { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                        { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwa-manifest-link');
+                if (manifestLink) manifestLink.href = manifestUrl;
+            } catch (e) {
+                console.warn('Manifest setup skipped:', e);
+            }
+        }
+
+        function registerServiceWorker() {
+            if (!('serviceWorker' in navigator)) return;
+
+            const swCode = `
+                const CACHE_NAME = 'vaibhav-japanese-sensei-v1';
+                self.addEventListener('install', (event) => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME).then((cache) => {
+                            return cache.addAll(['./']).catch(() => {});
+                        })
+                    );
+                    self.skipWaiting();
+                });
+
+                self.addEventListener('activate', (event) => {
+                    event.waitUntil(
+                        caches.keys().then((keys) => Promise.all(
+                            keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+                        ))
+                    );
+                    self.clients.claim();
+                });
+
+                self.addEventListener('fetch', (event) => {
+                    if (event.request.method !== 'GET') return;
+                    event.respondWith(
+                        caches.match(event.request).then((cached) => {
+                            return cached || fetch(event.request).then((networkRes) => {
+                                if (networkRes && networkRes.status === 200 && networkRes.type === 'basic') {
+                                    const clone = networkRes.clone();
+                                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                                }
+                                return networkRes;
+                            }).catch(() => cached);
+                        })
+                    );
+                });
+            `;
+
+            try {
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).catch(() => {
+                    // Blob service workers may be restricted in sandboxed frames; app still works smoothly
+                });
+            } catch (e) {
+                // Ignore SW registration errors in restricted contexts
+            }
+        }
+
+        function updateConnectionBadge() {
+            const icon = document.getElementById('connection-status-icon');
+            const text = document.getElementById('connection-status-text');
+            if (!icon || !text) return;
+
+            if (navigator.onLine) {
+                icon.className = 'fa-solid fa-wifi text-emerald-600 mt-1';
+                text.textContent = 'Online Mode:';
+            } else {
+                icon.className = 'fa-solid fa-plane-slash text-amber-600 mt-1';
+                text.textContent = 'Offline Mode:';
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const badge = document.getElementById('pwa-install-badge');
+            if (badge) {
+                badge.textContent = 'Ready to Install';
+                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 self-start sm:self-center';
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            showToast('Vaibhav Japanese Sensei अ‍ॅप यशस्वीरित्या इन्स्टॉल झाले!', 'success');
+        });
+
+        window.addEventListener('online', updateConnectionBadge);
+        window.addEventListener('offline', updateConnectionBadge);
+
+        async function handleInstallClick() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult.outcome === 'accepted') {
+                    showToast('अ‍ॅप इन्स्टॉलेशन सुरू झाले आहे!', 'success');
+                } else {
+                    showToast('तुम्ही कधीही "Get App" टॅबवरून इन्स्टॉल करू शकता.', 'info');
+                }
+                deferredInstallPrompt = null;
+                return;
+            }
+
+            switchTab('install');
+            showToast('तुमच्या डिव्हाइसनुसार (Android / iPhone / Desktop) पायऱ्या खाली दिल्या आहेत.', 'info');
+        }
+
+        function downloadStandaloneHtml() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'vaibhav-japanese-sensei.html';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('vaibhav-japanese-sensei.html फाइल डाउनलोड झाली!', 'success');
+            } catch (e) {
+                showToast('डाउनलोड करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.', 'error');
+            }
+        }
+
+        // ==========================================
+        // 12. INITIALIZATION
+        // ==========================================
+        window.onload = function () {
+            loadState();
+            setupPwaManifest();
+            registerServiceWorker();
+            updateConnectionBadge();
+            renderKanaGrid();
+            renderVocabCategories();
+            renderVocabCards();
+            renderGrammar();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
