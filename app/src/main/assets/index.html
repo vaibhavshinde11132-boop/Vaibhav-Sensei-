@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -154,7 +154,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                             <span class="text-sakura-400 sakura-float text-xl" title="Sakura">🌸</span>
                         </div>
                         <p class="text-indigoJp-100 text-sm sm:text-base font-mr">
-                            Learn Japanese with Vaibhav Sensei • <span class="text-sakura-200 font-medium">सोप्या मराठीतून जपानी शिका</span>
+                            वैभव सेन्सेईसोबत जपानी शिका • <span class="text-sakura-200 font-medium">सोप्या मराठीतून जपानी शिका</span>
                         </p>
                     </div>
                 </div>
@@ -163,13 +163,13 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 <div class="flex flex-wrap items-center gap-3 sm:gap-4 bg-indigoJp-800/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-indigoJp-700 self-start md:self-auto">
 
                     
-                    <div class="flex items-center gap-2" title="Daily Streak">
+                    <div class="flex items-center gap-2" title="Daily सलग अभ्यास">
                         <div class="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-fire"></i>
                         </div>
                         <div>
-                            <div class="text-xs text-indigoJp-100">Streak</div>
-                            <div class="font-bold text-sm sm:text-base"><span id="stat-streak">1</span> Day</div>
+                            <div class="text-xs text-indigoJp-100">सलग अभ्यास</div>
+                            <div class="font-bold text-sm sm:text-base"><span id="stat-streak">1</span> दिवस</div>
                         </div>
                     </div>
                     <div class="h-8 w-[1px] bg-indigoJp-700"></div>
@@ -178,18 +178,18 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                             <i class="fa-solid fa-star"></i>
                         </div>
                         <div>
-                            <div class="text-xs text-indigoJp-100">Sensei XP</div>
+                            <div class="text-xs text-indigoJp-100">सेन्सेई गुण</div>
                             <div class="font-bold text-sm sm:text-base"><span id="stat-xp">0</span> XP</div>
                         </div>
                     </div>
                     <div class="h-8 w-[1px] bg-indigoJp-700"></div>
-                    <div class="flex items-center gap-2" title="Mastered Words">
+                    <div class="flex items-center gap-2" title="पक्के केलेले Words">
                         <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-check-circle"></i>
                         </div>
                         <div>
-                            <div class="text-xs text-indigoJp-100">Mastered</div>
-                            <div class="font-bold text-sm sm:text-base"><span id="stat-mastered">0</span> Words</div>
+                            <div class="text-xs text-indigoJp-100">पक्के केलेले</div>
+                            <div class="font-bold text-sm sm:text-base"><span id="stat-mastered">0</span> शब्द</div>
                         </div>
                     </div>
                 </div>
@@ -205,7 +205,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 </div>
                 <button onclick="speakJapanese('ようこそ！वैभव जपानी सेन्सेई मध्ये आपले स्वागत आहे')" class="self-start sm:self-auto text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
                     <i class="fa-solid fa-volume-high text-sakura-200"></i>
-                    <span>Hear Greeting</span>
+                    <span>अभिवादन ऐका</span>
                 </button>
             </div>
         </div>
@@ -217,23 +217,23 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
             <div class="flex overflow-x-auto no-scrollbar py-2.5 gap-2" role="tablist">
                 <button onclick="switchTab('kana')" id="tab-btn-kana" class="tab-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-indigoJp-900 text-white shadow-sm">
                     <span class="font-jp text-base">あ</span>
-                    <span>1. Kana Chart (मुळाक्षरे)</span>
+                    <span>१. जपानी मुळाक्षरे</span>
                 </button>
                 <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
                     <i class="fa-solid fa-layer-group text-crimsonJp-600"></i>
-                    <span>2. Daily Vocab (शब्दसंग्रह)</span>
+                    <span>२. रोजचे शब्द</span>
                 </button>
                 <button onclick="switchTab('grammar')" id="tab-btn-grammar" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
                     <i class="fa-solid fa-puzzle-piece text-indigoJp-700"></i>
-                    <span>3. Grammar Builder (वाक्यरचना)</span>
+                    <span>३. वाक्यरचना</span>
                 </button>
                 <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
                     <i class="fa-solid fa-trophy text-amber-500"></i>
-                    <span>4. Practice Quiz (सराव चाचणी)</span>
+                    <span>४. सराव चाचणी</span>
                 </button>
                 <button onclick="switchTab('ai')" id="tab-btn-ai" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm whitespace-nowrap transition-all bg-white text-indigoJp-800 hover:bg-indigoJp-50 border border-creamJp-200">
                     <i class="fa-solid fa-wand-magic-sparkles text-crimsonJp-600"></i>
-                    <span>5. AI Sensei Doubt Solver</span>
+                    <span>५. सेन्सेई शिक्षक</span>
                 </button>
 
             </div>
@@ -251,20 +251,20 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-creamJp-200">
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold text-indigoJp-900 flex items-center gap-2">
-                            <span>Japanese Kana Chart</span>
+                            <span>जपानी मुळाक्षरांचा तक्ता</span>
                             <span class="text-sm font-mr font-semibold bg-sakura-100 text-crimsonJp-700 px-3 py-0.5 rounded-full">मुळाक्षरे</span>
                         </h2>
                         <p class="text-sm text-gray-600 mt-1 font-mr">
-                            कोणत्याही अक्षरावर क्लिक करा आणि त्याचा अचूक जपानी उच्चार ऐका! (Click any character to hear pronunciation)
+                            कोणत्याही अक्षरावर क्लिक करा आणि त्याचा अचूक जपानी उच्चार ऐका! (अक्षराचा उच्चार ऐकण्यासाठी त्यावर स्पर्श करा)
                         </p>
                     </div>
                     <!-- Script Toggle -->
                     <div class="inline-flex bg-creamJp-100 p-1.5 rounded-xl border border-creamJp-200 self-start">
                         <button onclick="setKanaType('hiragana')" id="btn-hiragana" class="px-4 py-2 rounded-lg text-sm font-bold transition bg-crimsonJp-600 text-white shadow-sm">
-                            Hiragana (ひらがな)
+                            हिरागाना (ひらがな)
                         </button>
                         <button onclick="setKanaType('katakana')" id="btn-katakana" class="px-4 py-2 rounded-lg text-sm font-bold transition text-indigoJp-800 hover:bg-white/60">
-                            Katakana (カタカナ)
+                            काताकाना (カタカナ)
                         </button>
                     </div>
                 </div>
@@ -312,7 +312,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                     <div class="flex items-center gap-2">
                         <label class="inline-flex items-center cursor-pointer bg-creamJp-100 px-3.5 py-2 rounded-xl border border-creamJp-200">
                             <input type="checkbox" id="hide-learned-toggle" onchange="renderVocabCards()" class="w-4 h-4 text-crimsonJp-600 rounded focus:ring-crimsonJp-500">
-                            <span class="ml-2 text-xs sm:text-sm font-semibold text-indigoJp-900">Hide Mastered Words</span>
+                            <span class="ml-2 text-xs sm:text-sm font-semibold text-indigoJp-900">Hide पक्के केलेले Words</span>
                         </label>
                     </div>
                 </div>
@@ -423,7 +423,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                         onkeydown="if(event.key==='Enter') askVaibhavSensei()"
                         class="flex-grow px-4 py-3.5 rounded-xl border-2 border-creamJp-200 focus:border-indigoJp-700 focus:outline-none text-sm sm:text-base bg-creamJp-50/50 font-mr">
                     <button onclick="askVaibhavSensei()" id="ai-submit-btn" class="bg-crimsonJp-600 hover:bg-crimsonJp-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
-                        <span>Ask Sensei</span>
+                        <span>सेन्सेईला विचारा</span>
                         <i class="fa-solid fa-paper-plane"></i>
                     </button>
                 </div>
@@ -433,7 +433,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                     <div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-6 text-center text-gray-500">
                         <span class="text-3xl block mb-2">⛩️</span>
                         <p class="font-medium text-indigoJp-900 font-mr">नमस्कार! मी तुमचा <strong>Vaibhav Sensei AI</strong> आहे.</p>
-                        <p class="text-xs sm:text-sm mt-1 font-mr">वर दिलेल्या बॉक्समध्ये कोणताही शब्द किंवा वाक्य टाइप करा. मी तुम्हाला त्याचे <strong>Japanese (Hiragana/Kanji), Romaji,</strong> आणि <strong>मराठी उच्चार</strong> समजावून सांगेन!</p>
+                        <p class="text-xs sm:text-sm mt-1 font-mr">वर दिलेल्या बॉक्समध्ये कोणताही शब्द किंवा वाक्य टाइप करा. मी तुम्हाला त्याचे <strong>Japanese (Hiragana/Kanji), रोमाजी उच्चार,</strong> आणि <strong>मराठी उच्चार</strong> समजावून सांगेन!</p>
                     </div>
                 </div>
             </div>
@@ -637,7 +637,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 meaningMr: 'मराठी अर्थ: "[A] हा/ही/हे [B] आहे." (ओळख करून देण्यासाठी)',
                 explanation: 'जपानी भाषेत <strong>は (wa)</strong> हा विषय (Topic) दर्शवतो आणि वाक्याच्या शेवटी <strong>です (desu)</strong> म्हणजे "आहे" येते.',
                 exampleJp: 'わたし は ヴァイバヴ です。',
-                exampleRomaji: 'Watashi wa Vaibhav desu.',
+                exampleरोमाजी उच्चार: 'Watashi wa Vaibhav desu.',
                 exampleMr: 'मी वैभव आहे. (I am Vaibhav.)',
                 quizPrompt: 'वाक्य पूर्ण करा: "मी विद्यार्थी (gakusei) आहे" -> Watashi ___ gakusei desu.',
                 options: ['wa (は)', 'o (を)', 'ni (に)'],
@@ -649,7 +649,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 meaningMr: 'मराठी अर्थ: "[वस्तू] खातो / खाते." (क्रिया दर्शवण्यासाठी)',
                 explanation: 'ज्या गोष्टीवर क्रिया होते त्यापुढे <strong>を (o)</strong> हा प्रत्यय लावतात. जसे मराठीत "भात खातो", तसेच जपानीत "Gohan o tabemasu".',
                 exampleJp: 'わたし は やさい を たべます。',
-                exampleRomaji: 'Watashi wa yasai o tabemasu.',
+                exampleरोमाजी उच्चार: 'Watashi wa yasai o tabemasu.',
                 exampleMr: 'मी भाज्या खातो. (I eat vegetables.)',
                 quizPrompt: 'वाक्य पूर्ण करा: "मी पाणी (mizu) पितो (nomimasu)" -> Mizu ___ nomimasu.',
                 options: ['desu (です)', 'o (を)', 'ka (か)'],
@@ -661,61 +661,61 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 meaningMr: 'मराठी अर्थ: वाक्याच्या शेवटी फक्त "का" (か) जोडल्यास प्रश्न तयार होतो!',
                 explanation: 'इंग्रजीसारखे शब्दांचे क्रम बदलण्याची गरज नाही. साध्या वाक्याच्या शेवटी <strong>か (ka)</strong> लावा.',
                 exampleJp: 'おげんき です か。',
-                exampleRomaji: 'O-genki desu ka?',
+                exampleरोमाजी उच्चार: 'O-genki desu ka?',
                 exampleMr: 'तुम्ही ठीक आहात का? (How are you?)',
                 quizPrompt: 'वाक्य पूर्ण करा: "हे पाणी आहे का?" -> Kore wa mizu desu ___?',
                 options: ['wa (は)', 'ka (か)', 'no (の)'],
                 correct: 'ka (か)'
             }
 ,
-            { id:'g4', title:'[A] の [B]', meaningMr:'मालकी / संबंध दाखवणे', explanation:'の हा प्रत्यय दोन नामांमध्ये संबंध दाखवतो. मराठीत \'चा/ची/चे\' असा अर्थ होतो.', exampleJp:'わたし の ほん です。', exampleRomaji:'Watashi no hon desu.', exampleMr:'हे माझे पुस्तक आहे.', quizPrompt:'\'हे माझे घर आहे\' या वाक्यात योग्य particle कोणता?', correct:'no (の)', options:["wa (は)","no (の)","o (を)"] },
-            { id:'g5', title:'[Place] に いきます', meaningMr:'कुठे जातो हे सांगणे', explanation:'に हे गंतव्यस्थान दाखवते. एखाद्या ठिकाणी जाणे किंवा येणे सांगताना वापरतात.', exampleJp:'がっこう に いきます。', exampleRomaji:'Gakkō ni ikimasu.', exampleMr:'मी शाळेत जातो.', quizPrompt:'\'मी जपानला जातो\' — Japan ___ ikimasu.', correct:'ni (に)', options:["de (で)","ni (に)","wa (は)"] },
-            { id:'g6', title:'[Place] で [Action]', meaningMr:'क्रिया कुठे होते ते सांगणे', explanation:'で हे क्रिया घडण्याचे ठिकाण दाखवते. に (गंतव्य) आणि で (क्रियेचे ठिकाण) यात फरक लक्षात ठेवा.', exampleJp:'こうじょう で はたらきます。', exampleRomaji:'Kōjō de hatarakimasu.', exampleMr:'मी कारखान्यात काम करतो.', quizPrompt:'कारखान्यात काम करतो: kōjō ___ hatarakimasu.', correct:'de (で)', options:["ni (に)","de (で)","o (を)"] },
-            { id:'g7', title:'[A] も [B]', meaningMr:'सुद्धा / देखील', explanation:'も हा particle \'सुद्धा\' किंवा \'देखील\' असा अर्थ देतो. आधीच्या विधानाशी समानता दाखवतो.', exampleJp:'わたし も がくせい です。', exampleRomaji:'Watashi mo gakusei desu.', exampleMr:'मीसुद्धा विद्यार्थी आहे.', quizPrompt:'\'मीसुद्धा\' साठी कोणता particle?', correct:'mo (も)', options:["wa (は)","mo (も)","ka (か)"] },
-            { id:'g8', title:'[Noun] と [Noun]', meaningMr:'आणि / सोबत', explanation:'दोन नामे जोडण्यासाठी と वापरतात. व्यक्तीसोबत काही केले हेही सांगता येते.', exampleJp:'ともだち と いきます。', exampleRomaji:'Tomodachi to ikimasu.', exampleMr:'मी मित्रासोबत जातो.', quizPrompt:'मित्रासोबत: tomodachi ___ ikimasu.', correct:'to (と)', options:["to (と)","ni (に)","no (の)"] },
-            { id:'g9', title:'[Time] に [Action]', meaningMr:'वेळ सांगणे', explanation:'नेमकी वेळ सांगताना に वापरतात. रोज, आज, उद्या अशा काही वेळ शब्दांसोबत ते अनेकदा वगळतात.', exampleJp:'しちじ に おきます。', exampleRomaji:'Shichiji ni okimasu.', exampleMr:'मी सात वाजता उठतो.', quizPrompt:'सात वाजता: shichiji ___ okimasu.', correct:'ni (に)', options:["wa (は)","ni (に)","de (で)"] },
-            { id:'g10', title:'[Verb] て ください', meaningMr:'कृपया असे करा', explanation:'क्रियापदाच्या て-form नंतर ください लावल्यास नम्र विनंती तयार होते.', exampleJp:'ゆっくり はなして ください。', exampleRomaji:'Yukkuri hanashite kudasai.', exampleMr:'कृपया हळू बोला.', quizPrompt:'\'कृपया थांबा\' — matte ___.', correct:'ください', options:["です","ください","ます"] },
-            { id:'g11', title:'[Verb] たい です', meaningMr:'करायची इच्छा', explanation:'क्रियापदाच्या masu-form मधून ます काढून たいです लावल्यास \'करायचे आहे\' असा अर्थ होतो.', exampleJp:'にほんご を べんきょう したい です。', exampleRomaji:'Nihongo o benkyō shitai desu.', exampleMr:'मला जपानी शिकायचे आहे.', quizPrompt:'\'खायचे आहे\' साठी tabemasu चे रूप?', correct:'たべたいです', options:["たべます","たべたいです","たべません"] },
-            { id:'g12', title:'[Noun] が すき です', meaningMr:'आवडणे', explanation:'आवड व्यक्त करताना वस्तू किंवा कृतीपूर्वी が वापरतात. すきです म्हणजे आवडते.', exampleJp:'おんがく が すき です。', exampleRomaji:'Ongaku ga suki desu.', exampleMr:'मला संगीत आवडते.', quizPrompt:'\'मला चहा आवडतो\' — ocha ___ suki desu.', correct:'が (ga)', options:["を (o)","が (ga)","に (ni)"] },
-            { id:'g13', title:'あります / います', meaningMr:'असणे / अस्तित्व', explanation:'निर्जीव वस्तूंसाठी あります आणि माणसे किंवा प्राण्यांसाठी います वापरतात.', exampleJp:'つくえ の うえ に ほん が あります。', exampleRomaji:'Tsukue no ue ni hon ga arimasu.', exampleMr:'टेबलावर पुस्तक आहे.', quizPrompt:'मांजर आहे: neko ga ___.', correct:'います', options:["あります","います","です"] },
-            { id:'g14', title:'[Verb] ません', meaningMr:'नकारार्थी वर्तमान', explanation:'ます-form मधील ます ऐवजी ません लावल्यास नम्र नकार तयार होतो.', exampleJp:'コーヒー を のみません。', exampleRomaji:'Kōhī o nomimasen.', exampleMr:'मी कॉफी पीत नाही.', quizPrompt:'\'जात नाही\' — ikimasu चे नकार रूप?', correct:'いきません', options:["いきます","いきません","いきました"] },
-            { id:'g15', title:'[Verb] ました', meaningMr:'भूतकाळ', explanation:'नम्र भूतकाळ दाखवण्यासाठी ます ऐवजी ました वापरतात.', exampleJp:'きのう はたらきました。', exampleRomaji:'Kinō hatarakimashita.', exampleMr:'मी काल काम केले.', quizPrompt:'\'खाल्ले\' — tabemasu चे भूतकाळ रूप?', correct:'たべました', options:["たべます","たべません","たべました"] },
-            { id:'g16', title:'[Noun] から [Noun] まで', meaningMr:'पासून ते पर्यंत', explanation:'から सुरुवात आणि まで शेवट दाखवते. वेळ आणि ठिकाण दोन्हीसाठी वापरता येते.', exampleJp:'くじ から ごじ まで はたらきます。', exampleRomaji:'Kuji kara goji made hatarakimasu.', exampleMr:'मी नऊ ते पाच काम करतो.', quizPrompt:'\'पासून\' साठी कोणता शब्द?', correct:'から', options:["まで","から","ので"] },
-            { id:'g17', title:'[A] は [B] じゃありません', meaningMr:'नम्र नकारात्मक ओळख', explanation:'じゃありません हे です चे नकारात्मक नम्र रूप आहे. \'नाही\' सांगण्यासाठी वापरतात.', exampleJp:'わたし は せんせい じゃありません。', exampleRomaji:'Watashi wa sensei ja arimasen.', exampleMr:'मी शिक्षक नाही.', quizPrompt:'\'नाही\' या अर्थासाठी योग्य शेवट?', correct:'じゃありません', options:["です","じゃありません","でした"] },
-            { id:'g18', title:'これ / それ / あれ', meaningMr:'हे / ते / तिकडचे', explanation:'これ बोलणाऱ्याजवळ, それ ऐकणाऱ्याजवळ आणि あれ दोघांपासून दूर असलेल्या वस्तूसाठी वापरतात.', exampleJp:'これは なん です か。', exampleRomaji:'Kore wa nan desu ka?', exampleMr:'हे काय आहे?', quizPrompt:'बोलणाऱ्याजवळची वस्तू कोणती?', correct:'これ', options:["それ","これ","あれ"] },
-            { id:'g19', title:'[い-Adjective] です', meaningMr:'गुणधर्म सांगणे', explanation:'い ने संपणारी अनेक विशेषणे थेट नामापूर्वी येतात. नम्र वाक्यात शेवटी です वापरतात.', exampleJp:'この くるま は あたらしい です。', exampleRomaji:'Kono kuruma wa atarashii desu.', exampleMr:'ही गाडी नवीन आहे.', quizPrompt:'\'मोठा\' साठी योग्य शब्द?', correct:'おおきい', options:["ちいさい","おおきい","あたらしい"] },
-            { id:'g20', title:'[な-Adjective] です', meaningMr:'な-विशेषणे', explanation:'な-विशेषण नामापूर्वी आल्यास な जोडतात; वाक्याच्या शेवटी थेट です वापरतात.', exampleJp:'この まち は しずか です。', exampleRomaji:'Kono machi wa shizuka desu.', exampleMr:'हे शहर शांत आहे.', quizPrompt:'\'प्रसिद्ध\' साठी na-adjective कोणते?', correct:'ゆうめい', options:["ゆうめい","たかい","はやい"] },
-            { id:'g21', title:'[Place] へ いきます', meaningMr:'दिशा / कडे जाणे', explanation:'へ चा उच्चार \'e\' असा होतो. जाण्याची दिशा दाखवतो; に सोबत अनेकदा बदलून वापरता येतो.', exampleJp:'にほん へ いきます。', exampleRomaji:'Nihon e ikimasu.', exampleMr:'मी जपानला जातो.', quizPrompt:'दिशा दाखवणारा particle कोणता?', correct:'へ', options:["を","へ","が"] },
-            { id:'g22', title:'[Noun] が あります', meaningMr:'वस्तू जवळ असणे', explanation:'काहीतरी उपलब्ध आहे किंवा अस्तित्वात आहे हे सांगण्यासाठी वापरतात.', exampleJp:'じかん が あります。', exampleRomaji:'Jikan ga arimasu.', exampleMr:'माझ्याकडे वेळ आहे.', quizPrompt:'\'वेळ आहे\' — jikan ga ___.', correct:'あります', options:["います","あります","します"] }
+            { id:'g4', title:'[A] の [B]', meaningMr:'मालकी / संबंध दाखवणे', explanation:'の हा प्रत्यय दोन नामांमध्ये संबंध दाखवतो. मराठीत \'चा/ची/चे\' असा अर्थ होतो.', exampleJp:'わたし の ほん です。', exampleरोमाजी उच्चार:'Watashi no hon desu.', exampleMr:'हे माझे पुस्तक आहे.', quizPrompt:'\'हे माझे घर आहे\' या वाक्यात योग्य particle कोणता?', correct:'no (の)', options:["wa (は)","no (の)","o (を)"] },
+            { id:'g5', title:'[Place] に いきます', meaningMr:'कुठे जातो हे सांगणे', explanation:'に हे गंतव्यस्थान दाखवते. एखाद्या ठिकाणी जाणे किंवा येणे सांगताना वापरतात.', exampleJp:'がっこう に いきます。', exampleरोमाजी उच्चार:'Gakkō ni ikimasu.', exampleMr:'मी शाळेत जातो.', quizPrompt:'\'मी जपानला जातो\' — Japan ___ ikimasu.', correct:'ni (に)', options:["de (で)","ni (に)","wa (は)"] },
+            { id:'g6', title:'[Place] で [Action]', meaningMr:'क्रिया कुठे होते ते सांगणे', explanation:'で हे क्रिया घडण्याचे ठिकाण दाखवते. に (गंतव्य) आणि で (क्रियेचे ठिकाण) यात फरक लक्षात ठेवा.', exampleJp:'こうじょう で はたらきます。', exampleरोमाजी उच्चार:'Kōjō de hatarakimasu.', exampleMr:'मी कारखान्यात काम करतो.', quizPrompt:'कारखान्यात काम करतो: kōjō ___ hatarakimasu.', correct:'de (で)', options:["ni (に)","de (で)","o (を)"] },
+            { id:'g7', title:'[A] も [B]', meaningMr:'सुद्धा / देखील', explanation:'も हा particle \'सुद्धा\' किंवा \'देखील\' असा अर्थ देतो. आधीच्या विधानाशी समानता दाखवतो.', exampleJp:'わたし も がくせい です。', exampleरोमाजी उच्चार:'Watashi mo gakusei desu.', exampleMr:'मीसुद्धा विद्यार्थी आहे.', quizPrompt:'\'मीसुद्धा\' साठी कोणता particle?', correct:'mo (も)', options:["wa (は)","mo (も)","ka (か)"] },
+            { id:'g8', title:'[Noun] と [Noun]', meaningMr:'आणि / सोबत', explanation:'दोन नामे जोडण्यासाठी と वापरतात. व्यक्तीसोबत काही केले हेही सांगता येते.', exampleJp:'ともだち と いきます。', exampleरोमाजी उच्चार:'Tomodachi to ikimasu.', exampleMr:'मी मित्रासोबत जातो.', quizPrompt:'मित्रासोबत: tomodachi ___ ikimasu.', correct:'to (と)', options:["to (と)","ni (に)","no (の)"] },
+            { id:'g9', title:'[Time] に [Action]', meaningMr:'वेळ सांगणे', explanation:'नेमकी वेळ सांगताना に वापरतात. रोज, आज, उद्या अशा काही वेळ शब्दांसोबत ते अनेकदा वगळतात.', exampleJp:'しちじ に おきます。', exampleरोमाजी उच्चार:'Shichiji ni okimasu.', exampleMr:'मी सात वाजता उठतो.', quizPrompt:'सात वाजता: shichiji ___ okimasu.', correct:'ni (に)', options:["wa (は)","ni (に)","de (で)"] },
+            { id:'g10', title:'[Verb] て ください', meaningMr:'कृपया असे करा', explanation:'क्रियापदाच्या て-form नंतर ください लावल्यास नम्र विनंती तयार होते.', exampleJp:'ゆっくり はなして ください。', exampleरोमाजी उच्चार:'Yukkuri hanashite kudasai.', exampleMr:'कृपया हळू बोला.', quizPrompt:'\'कृपया थांबा\' — matte ___.', correct:'ください', options:["です","ください","ます"] },
+            { id:'g11', title:'[Verb] たい です', meaningMr:'करायची इच्छा', explanation:'क्रियापदाच्या masu-form मधून ます काढून たいです लावल्यास \'करायचे आहे\' असा अर्थ होतो.', exampleJp:'にほんご を べんきょう したい です。', exampleरोमाजी उच्चार:'Nihongo o benkyō shitai desu.', exampleMr:'मला जपानी शिकायचे आहे.', quizPrompt:'\'खायचे आहे\' साठी tabemasu चे रूप?', correct:'たべたいです', options:["たべます","たべたいです","たべません"] },
+            { id:'g12', title:'[Noun] が すき です', meaningMr:'आवडणे', explanation:'आवड व्यक्त करताना वस्तू किंवा कृतीपूर्वी が वापरतात. すきです म्हणजे आवडते.', exampleJp:'おんがく が すき です。', exampleरोमाजी उच्चार:'Ongaku ga suki desu.', exampleMr:'मला संगीत आवडते.', quizPrompt:'\'मला चहा आवडतो\' — ocha ___ suki desu.', correct:'が (ga)', options:["を (o)","が (ga)","に (ni)"] },
+            { id:'g13', title:'あります / います', meaningMr:'असणे / अस्तित्व', explanation:'निर्जीव वस्तूंसाठी あります आणि माणसे किंवा प्राण्यांसाठी います वापरतात.', exampleJp:'つくえ の うえ に ほん が あります。', exampleरोमाजी उच्चार:'Tsukue no ue ni hon ga arimasu.', exampleMr:'टेबलावर पुस्तक आहे.', quizPrompt:'मांजर आहे: neko ga ___.', correct:'います', options:["あります","います","です"] },
+            { id:'g14', title:'[Verb] ません', meaningMr:'नकारार्थी वर्तमान', explanation:'ます-form मधील ます ऐवजी ません लावल्यास नम्र नकार तयार होतो.', exampleJp:'コーヒー を のみません。', exampleरोमाजी उच्चार:'Kōhī o nomimasen.', exampleMr:'मी कॉफी पीत नाही.', quizPrompt:'\'जात नाही\' — ikimasu चे नकार रूप?', correct:'いきません', options:["いきます","いきません","いきました"] },
+            { id:'g15', title:'[Verb] ました', meaningMr:'भूतकाळ', explanation:'नम्र भूतकाळ दाखवण्यासाठी ます ऐवजी ました वापरतात.', exampleJp:'きのう はたらきました。', exampleरोमाजी उच्चार:'Kinō hatarakimashita.', exampleMr:'मी काल काम केले.', quizPrompt:'\'खाल्ले\' — tabemasu चे भूतकाळ रूप?', correct:'たべました', options:["たべます","たべません","たべました"] },
+            { id:'g16', title:'[Noun] から [Noun] まで', meaningMr:'पासून ते पर्यंत', explanation:'から सुरुवात आणि まで शेवट दाखवते. वेळ आणि ठिकाण दोन्हीसाठी वापरता येते.', exampleJp:'くじ から ごじ まで はたらきます。', exampleरोमाजी उच्चार:'Kuji kara goji made hatarakimasu.', exampleMr:'मी नऊ ते पाच काम करतो.', quizPrompt:'\'पासून\' साठी कोणता शब्द?', correct:'から', options:["まで","から","ので"] },
+            { id:'g17', title:'[A] は [B] じゃありません', meaningMr:'नम्र नकारात्मक ओळख', explanation:'じゃありません हे です चे नकारात्मक नम्र रूप आहे. \'नाही\' सांगण्यासाठी वापरतात.', exampleJp:'わたし は せんせい じゃありません。', exampleरोमाजी उच्चार:'Watashi wa sensei ja arimasen.', exampleMr:'मी शिक्षक नाही.', quizPrompt:'\'नाही\' या अर्थासाठी योग्य शेवट?', correct:'じゃありません', options:["です","じゃありません","でした"] },
+            { id:'g18', title:'これ / それ / あれ', meaningMr:'हे / ते / तिकडचे', explanation:'これ बोलणाऱ्याजवळ, それ ऐकणाऱ्याजवळ आणि あれ दोघांपासून दूर असलेल्या वस्तूसाठी वापरतात.', exampleJp:'これは なん です か。', exampleरोमाजी उच्चार:'Kore wa nan desu ka?', exampleMr:'हे काय आहे?', quizPrompt:'बोलणाऱ्याजवळची वस्तू कोणती?', correct:'これ', options:["それ","これ","あれ"] },
+            { id:'g19', title:'[い-Adjective] です', meaningMr:'गुणधर्म सांगणे', explanation:'い ने संपणारी अनेक विशेषणे थेट नामापूर्वी येतात. नम्र वाक्यात शेवटी です वापरतात.', exampleJp:'この くるま は あたらしい です。', exampleरोमाजी उच्चार:'Kono kuruma wa atarashii desu.', exampleMr:'ही गाडी नवीन आहे.', quizPrompt:'\'मोठा\' साठी योग्य शब्द?', correct:'おおきい', options:["ちいさい","おおきい","あたらしい"] },
+            { id:'g20', title:'[な-Adjective] です', meaningMr:'な-विशेषणे', explanation:'な-विशेषण नामापूर्वी आल्यास な जोडतात; वाक्याच्या शेवटी थेट です वापरतात.', exampleJp:'この まち は しずか です。', exampleरोमाजी उच्चार:'Kono machi wa shizuka desu.', exampleMr:'हे शहर शांत आहे.', quizPrompt:'\'प्रसिद्ध\' साठी na-adjective कोणते?', correct:'ゆうめい', options:["ゆうめい","たかい","はやい"] },
+            { id:'g21', title:'[Place] へ いきます', meaningMr:'दिशा / कडे जाणे', explanation:'へ चा उच्चार \'e\' असा होतो. जाण्याची दिशा दाखवतो; に सोबत अनेकदा बदलून वापरता येतो.', exampleJp:'にほん へ いきます。', exampleरोमाजी उच्चार:'Nihon e ikimasu.', exampleMr:'मी जपानला जातो.', quizPrompt:'दिशा दाखवणारा particle कोणता?', correct:'へ', options:["を","へ","が"] },
+            { id:'g22', title:'[Noun] が あります', meaningMr:'वस्तू जवळ असणे', explanation:'काहीतरी उपलब्ध आहे किंवा अस्तित्वात आहे हे सांगण्यासाठी वापरतात.', exampleJp:'じかん が あります。', exampleरोमाजी उच्चार:'Jikan ga arimasu.', exampleMr:'माझ्याकडे वेळ आहे.', quizPrompt:'\'वेळ आहे\' — jikan ga ___.', correct:'あります', options:["います","あります","します"] }
 ,
-            { id:'g23', title:'おなまえ は なん です か', meaningMr:'तुमचे नाव काय आहे?', explanation:'नाव विचारताना हा नम्र प्रश्न वापरा.', exampleJp:'おなまえ は なん です か。', exampleRomaji:'Onamae wa nan desu ka?', exampleMr:'तुमचे नाव काय आहे?', quizPrompt:'नाव विचारण्यासाठी योग्य प्रश्न कोणता?', correct:'おなまえはなんですか', options:["おなまえはなんですか","どこですか","いくらですか"] },
-            { id:'g24', title:'わたし は インド から きました', meaningMr:'मी भारतातून आलो आहे', explanation:'から हा प्रत्यय कुठून आलो हे दाखवतो.', exampleJp:'わたし は インド から きました。', exampleRomaji:'Watashi wa Indo kara kimashita.', exampleMr:'मी भारतातून आलो आहे.', quizPrompt:'\'भारतामधून\' साठी कोणता शब्द?', correct:'インドから', options:["インドまで","インドから","インドに"] },
-            { id:'g25', title:'もう いちど おねがいします', meaningMr:'कृपया पुन्हा एकदा सांगा', explanation:'समोरच्याचे बोलणे समजले नाही तर नम्रपणे पुन्हा सांगण्याची विनंती करा.', exampleJp:'もう いちど おねがいします。', exampleRomaji:'Mō ichido onegaishimasu.', exampleMr:'कृपया पुन्हा एकदा सांगा.', quizPrompt:'\'पुन्हा एकदा\' म्हणजे काय?', correct:'もういちど', options:["ありがとう","もういちど","おやすみ"] },
-            { id:'g26', title:'ゆっくり はなして ください', meaningMr:'कृपया हळू बोला', explanation:'भाषा शिकताना समोरच्याला हळू बोलण्याची विनंती करण्यासाठी.', exampleJp:'ゆっくり はなして ください。', exampleRomaji:'Yukkuri hanashite kudasai.', exampleMr:'कृपया हळू बोला.', quizPrompt:'हळू बोला या वाक्यात विनंती कोणती?', correct:'はなしてください', options:["たべてください","はなしてください","みてください"] },
-            { id:'g27', title:'これは いくら です か', meaningMr:'याची किंमत किती आहे?', explanation:'दुकानात किंमत विचारण्यासाठी いくら वापरा.', exampleJp:'これは いくら です か。', exampleRomaji:'Kore wa ikura desu ka?', exampleMr:'याची किंमत किती आहे?', quizPrompt:'किंमत विचारण्यासाठी कोणता शब्द?', correct:'いくら', options:["どこ","いつ","いくら"] },
-            { id:'g28', title:'カード で はらえます か', meaningMr:'कार्डने पैसे देता येतील का?', explanation:'दुकान किंवा रेस्टॉरंटमध्ये कार्ड पेमेंट विचारण्यासाठी.', exampleJp:'カード で はらえます か。', exampleRomaji:'Kādo de haraemasu ka?', exampleMr:'कार्डने पैसे देता येतील का?', quizPrompt:'कार्डसाठी जपानी शब्द कोणता?', correct:'カード', options:["カード","みず","でんしゃ"] },
-            { id:'g29', title:'トイレ は どこ です か', meaningMr:'टॉयलेट कुठे आहे?', explanation:'सार्वजनिक ठिकाणी स्वच्छतागृह शोधण्यासाठी उपयोगी प्रश्न.', exampleJp:'トイレ は どこ です か。', exampleRomaji:'Toire wa doko desu ka?', exampleMr:'टॉयलेट कुठे आहे?', quizPrompt:'ठिकाण विचारण्यासाठी योग्य शब्द?', correct:'どこ', options:["だれ","どこ","なに"] },
-            { id:'g30', title:'えき まで おねがいします', meaningMr:'कृपया स्टेशनपर्यंत चला', explanation:'टॅक्सीमध्ये गंतव्य सांगताना वापरता येते.', exampleJp:'えき まで おねがいします。', exampleRomaji:'Eki made onegaishimasu.', exampleMr:'कृपया स्टेशनपर्यंत चला.', quizPrompt:'\'पर्यंत\' साठी कोणता particle?', correct:'まで', options:["から","まで","より"] },
-            { id:'g31', title:'みず を ください', meaningMr:'कृपया पाणी द्या', explanation:'रेस्टॉरंटमध्ये पाणी मागण्यासाठी सोपे वाक्य.', exampleJp:'みず を ください。', exampleRomaji:'Mizu o kudasai.', exampleMr:'कृपया पाणी द्या.', quizPrompt:'पाणी मागताना कोणता शब्द?', correct:'みず', options:["みず","にく","さかな"] },
-            { id:'g32', title:'わたし は ベジタリアン です', meaningMr:'मी शाकाहारी आहे', explanation:'खाण्याच्या आवडी स्पष्ट करण्यासाठी हे वाक्य वापरा.', exampleJp:'わたし は ベジタリアン です。', exampleRomaji:'Watashi wa bejitarian desu.', exampleMr:'मी शाकाहारी आहे.', quizPrompt:'शाकाहारी व्यक्तीसाठी शब्द?', correct:'ベジタリアン', options:["ベジタリアン","せんせい","かいしゃ"] },
-            { id:'g33', title:'にく と さかな は たべません', meaningMr:'मी मांस आणि मासे खात नाही', explanation:'रेस्टॉरंटमध्ये आहार स्पष्ट करण्यासाठी नकारार्थी क्रियापद वापरा.', exampleJp:'にく と さかな は たべません。', exampleRomaji:'Niku to sakana wa tabemasen.', exampleMr:'मी मांस आणि मासे खात नाही.', quizPrompt:'\'खात नाही\' हे कोणते रूप?', correct:'たべません', options:["たべます","たべません","たべました"] },
-            { id:'g34', title:'これは からい です', meaningMr:'हे तिखट आहे', explanation:'い-विशेषण वापरून चवीचे वर्णन करा.', exampleJp:'これは からい です。', exampleRomaji:'Kore wa karai desu.', exampleMr:'हे तिखट आहे.', quizPrompt:'तिखट म्हणजे काय?', correct:'からい', options:["あまい","からい","つめたい"] },
-            { id:'g35', title:'おちゃ を おねがいします', meaningMr:'कृपया चहा द्या', explanation:'कॅफे किंवा रेस्टॉरंटमध्ये चहा मागण्याची नम्र पद्धत.', exampleJp:'おちゃ を おねがいします。', exampleRomaji:'Ocha o onegaishimasu.', exampleMr:'कृपया चहा द्या.', quizPrompt:'चहा म्हणजे काय?', correct:'おちゃ', options:["おちゃ","おかね","おみず"] },
-            { id:'g36', title:'てつだって ください', meaningMr:'कृपया मदत करा', explanation:'कामाच्या ठिकाणी मदत मागण्यासाठी नम्र विनंती.', exampleJp:'てつだって ください。', exampleRomaji:'Tetsudatte kudasai.', exampleMr:'कृपया मदत करा.', quizPrompt:'मदत करणे म्हणजे काय?', correct:'てつだって', options:["はしって","てつだって","まって"] },
-            { id:'g37', title:'あぶない です', meaningMr:'धोकादायक आहे', explanation:'सुरक्षा सूचना देताना किंवा धोका दिसल्यास वापरा.', exampleJp:'あぶない です。', exampleRomaji:'Abunai desu.', exampleMr:'धोकादायक आहे.', quizPrompt:'धोकादायक यासाठी योग्य शब्द?', correct:'あぶない', options:["あぶない","あたらしい","おいしい"] },
-            { id:'g38', title:'あんぜん を かくにん して ください', meaningMr:'कृपया सुरक्षितता तपासा', explanation:'कारखान्यातील safety check साठी उपयोगी वाक्य.', exampleJp:'あんぜん を かくにん して ください。', exampleRomaji:'Anzen o kakunin shite kudasai.', exampleMr:'कृपया सुरक्षितता तपासा.', quizPrompt:'सुरक्षितता म्हणजे काय?', correct:'あんぜん', options:["あんぜん","じかん","でんしゃ"] },
-            { id:'g39', title:'もういちど みせて ください', meaningMr:'कृपया पुन्हा दाखवा', explanation:'प्रशिक्षणात प्रक्रिया पुन्हा पाहण्यासाठी विनंती.', exampleJp:'もういちど みせて ください。', exampleRomaji:'Mō ichido misete kudasai.', exampleMr:'कृपया पुन्हा दाखवा.', quizPrompt:'\'दाखवा\' या क्रियेसाठी कोणता शब्द?', correct:'みせて', options:["きいて","みせて","たべて"] },
-            { id:'g40', title:'わかりました', meaningMr:'मला समजले', explanation:'सूचना समजल्यावर नम्र प्रतिसाद म्हणून वापरा.', exampleJp:'わかりました。', exampleRomaji:'Wakarimashita.', exampleMr:'मला समजले.', quizPrompt:'समजले यासाठी योग्य वाक्य?', correct:'わかりました', options:["わかりません","わかりました","すみません"] },
-            { id:'g41', title:'まだ わかりません', meaningMr:'मला अजून समजले नाही', explanation:'काही समजले नसल्यास प्रामाणिकपणे सांगण्यासाठी.', exampleJp:'まだ わかりません。', exampleRomaji:'Mada wakarimasen.', exampleMr:'मला अजून समजले नाही.', quizPrompt:'समजले नाही यासाठी कोणता शब्द?', correct:'わかりません', options:["わかりました","わかりません","できます"] },
-            { id:'g42', title:'きをつけて ください', meaningMr:'कृपया काळजी घ्या', explanation:'सुरक्षा आणि दैनंदिन संभाषणात वापरले जाणारे वाक्य.', exampleJp:'きをつけて ください。', exampleRomaji:'Ki o tsukete kudasai.', exampleMr:'कृपया काळजी घ्या.', quizPrompt:'काळजी घ्या या वाक्यातील क्रिया?', correct:'きをつけて', options:["きをつけて","おきて","たべて"] },
-            { id:'g43', title:'きょう は やすみ です', meaningMr:'आज सुट्टी आहे', explanation:'दिवस आणि सुट्टीबद्दल बोलताना वापरा.', exampleJp:'きょう は やすみ です。', exampleRomaji:'Kyō wa yasumi desu.', exampleMr:'आज सुट्टी आहे.', quizPrompt:'आज यासाठी शब्द?', correct:'きょう', options:["きのう","きょう","あした"] },
-            { id:'g44', title:'あした は はやく おきます', meaningMr:'उद्या लवकर उठेन', explanation:'भविष्यातील नियोजित कृती सांगण्यासाठी वर्तमान नम्र रूप वापरता येते.', exampleJp:'あした は はやく おきます。', exampleRomaji:'Ashita wa hayaku okimasu.', exampleMr:'उद्या लवकर उठेन.', quizPrompt:'उद्या म्हणजे काय?', correct:'あした', options:["きょう","きのう","あした"] },
-            { id:'g45', title:'いっしょに いきましょう', meaningMr:'चला, एकत्र जाऊया', explanation:'ましょう वापरून एकत्र काही करण्याची सूचना द्या.', exampleJp:'いっしょに いきましょう。', exampleRomaji:'Issho ni ikimashō.', exampleMr:'चला, एकत्र जाऊया.', quizPrompt:'\'चला जाऊया\' साठी शेवट?', correct:'ましょう', options:["ません","ました","ましょう"] },
-            { id:'g46', title:'しゃしん を とって も いい です か', meaningMr:'फोटो काढायला चालेल का?', explanation:'परवानगी मागताना てもいいですか हा नमुना वापरा.', exampleJp:'しゃしん を とって も いい です か。', exampleRomaji:'Shashin o totte mo ii desu ka?', exampleMr:'फोटो काढायला चालेल का?', quizPrompt:'परवानगी विचारणारा नमुना कोणता?', correct:'てもいいですか', options:["てはいけません","てもいいですか","たいです"] },
-            { id:'g47', title:'ここ で まって ください', meaningMr:'कृपया येथे थांबा', explanation:'ठिकाण आणि विनंती एकत्र वापरण्याचा नमुना.', exampleJp:'ここ で まって ください。', exampleRomaji:'Koko de matte kudasai.', exampleMr:'कृपया येथे थांबा.', quizPrompt:'\'येथे\' यासाठी योग्य शब्द?', correct:'ここ', options:["そこ","ここ","あそこ"] },
-            { id:'g48', title:'おしえて ください', meaningMr:'कृपया मला शिकवा / सांगा', explanation:'माहिती किंवा पद्धत समजून घेण्यासाठी नम्र विनंती.', exampleJp:'おしえて ください。', exampleRomaji:'Oshiete kudasai.', exampleMr:'कृपया मला शिकवा / सांगा.', quizPrompt:'\'सांगा/शिकवा\' कोणता शब्द?', correct:'おしえて', options:["おしえて","わすれて","はしって"] },
-            { id:'g49', title:'しつもん が あります', meaningMr:'मला एक प्रश्न आहे', explanation:'प्रशिक्षण किंवा वर्गात प्रश्न विचारण्यापूर्वी वापरा.', exampleJp:'しつもん が あります。', exampleRomaji:'Shitsumon ga arimasu.', exampleMr:'मला एक प्रश्न आहे.', quizPrompt:'प्रश्न म्हणजे काय?', correct:'しつもん', options:["しごと","しつもん","じかん"] },
-            { id:'g50', title:'おつかれさま です', meaningMr:'मेहनतीबद्दल धन्यवाद / छान काम', explanation:'कामाच्या ठिकाणी सहकाऱ्यांना अभिवादन किंवा कामानंतर म्हणतात.', exampleJp:'おつかれさま です。', exampleRomaji:'Otsukaresama desu.', exampleMr:'तुमच्या मेहनतीबद्दल धन्यवाद.', quizPrompt:'कामाच्या ठिकाणी वापरले जाणारे अभिवादन कोणते?', correct:'おつかれさまです', options:["おやすみ","おつかれさまです","いただきます"] }
+            { id:'g23', title:'おなまえ は なん です か', meaningMr:'तुमचे नाव काय आहे?', explanation:'नाव विचारताना हा नम्र प्रश्न वापरा.', exampleJp:'おなまえ は なん です か。', exampleरोमाजी उच्चार:'Onamae wa nan desu ka?', exampleMr:'तुमचे नाव काय आहे?', quizPrompt:'नाव विचारण्यासाठी योग्य प्रश्न कोणता?', correct:'おなまえはなんですか', options:["おなまえはなんですか","どこですか","いくらですか"] },
+            { id:'g24', title:'わたし は インド から きました', meaningMr:'मी भारतातून आलो आहे', explanation:'から हा प्रत्यय कुठून आलो हे दाखवतो.', exampleJp:'わたし は インド から きました。', exampleरोमाजी उच्चार:'Watashi wa Indo kara kimashita.', exampleMr:'मी भारतातून आलो आहे.', quizPrompt:'\'भारतामधून\' साठी कोणता शब्द?', correct:'インドから', options:["インドまで","インドから","インドに"] },
+            { id:'g25', title:'もう いちど おねがいします', meaningMr:'कृपया पुन्हा एकदा सांगा', explanation:'समोरच्याचे बोलणे समजले नाही तर नम्रपणे पुन्हा सांगण्याची विनंती करा.', exampleJp:'もう いちど おねがいします。', exampleरोमाजी उच्चार:'Mō ichido onegaishimasu.', exampleMr:'कृपया पुन्हा एकदा सांगा.', quizPrompt:'\'पुन्हा एकदा\' म्हणजे काय?', correct:'もういちど', options:["ありがとう","もういちど","おやすみ"] },
+            { id:'g26', title:'ゆっくり はなして ください', meaningMr:'कृपया हळू बोला', explanation:'भाषा शिकताना समोरच्याला हळू बोलण्याची विनंती करण्यासाठी.', exampleJp:'ゆっくり はなして ください。', exampleरोमाजी उच्चार:'Yukkuri hanashite kudasai.', exampleMr:'कृपया हळू बोला.', quizPrompt:'हळू बोला या वाक्यात विनंती कोणती?', correct:'はなしてください', options:["たべてください","はなしてください","みてください"] },
+            { id:'g27', title:'これは いくら です か', meaningMr:'याची किंमत किती आहे?', explanation:'दुकानात किंमत विचारण्यासाठी いくら वापरा.', exampleJp:'これは いくら です か。', exampleरोमाजी उच्चार:'Kore wa ikura desu ka?', exampleMr:'याची किंमत किती आहे?', quizPrompt:'किंमत विचारण्यासाठी कोणता शब्द?', correct:'いくら', options:["どこ","いつ","いくら"] },
+            { id:'g28', title:'カード で はらえます か', meaningMr:'कार्डने पैसे देता येतील का?', explanation:'दुकान किंवा रेस्टॉरंटमध्ये कार्ड पेमेंट विचारण्यासाठी.', exampleJp:'カード で はらえます か。', exampleरोमाजी उच्चार:'Kādo de haraemasu ka?', exampleMr:'कार्डने पैसे देता येतील का?', quizPrompt:'कार्डसाठी जपानी शब्द कोणता?', correct:'カード', options:["カード","みず","でんしゃ"] },
+            { id:'g29', title:'トイレ は どこ です か', meaningMr:'टॉयलेट कुठे आहे?', explanation:'सार्वजनिक ठिकाणी स्वच्छतागृह शोधण्यासाठी उपयोगी प्रश्न.', exampleJp:'トイレ は どこ です か。', exampleरोमाजी उच्चार:'Toire wa doko desu ka?', exampleMr:'टॉयलेट कुठे आहे?', quizPrompt:'ठिकाण विचारण्यासाठी योग्य शब्द?', correct:'どこ', options:["だれ","どこ","なに"] },
+            { id:'g30', title:'えき まで おねがいします', meaningMr:'कृपया स्टेशनपर्यंत चला', explanation:'टॅक्सीमध्ये गंतव्य सांगताना वापरता येते.', exampleJp:'えき まで おねがいします。', exampleरोमाजी उच्चार:'Eki made onegaishimasu.', exampleMr:'कृपया स्टेशनपर्यंत चला.', quizPrompt:'\'पर्यंत\' साठी कोणता particle?', correct:'まで', options:["から","まで","より"] },
+            { id:'g31', title:'みず を ください', meaningMr:'कृपया पाणी द्या', explanation:'रेस्टॉरंटमध्ये पाणी मागण्यासाठी सोपे वाक्य.', exampleJp:'みず を ください。', exampleरोमाजी उच्चार:'Mizu o kudasai.', exampleMr:'कृपया पाणी द्या.', quizPrompt:'पाणी मागताना कोणता शब्द?', correct:'みず', options:["みず","にく","さかな"] },
+            { id:'g32', title:'わたし は ベジタリアン です', meaningMr:'मी शाकाहारी आहे', explanation:'खाण्याच्या आवडी स्पष्ट करण्यासाठी हे वाक्य वापरा.', exampleJp:'わたし は ベジタリアン です。', exampleरोमाजी उच्चार:'Watashi wa bejitarian desu.', exampleMr:'मी शाकाहारी आहे.', quizPrompt:'शाकाहारी व्यक्तीसाठी शब्द?', correct:'ベジタリアン', options:["ベジタリアン","せんせい","かいしゃ"] },
+            { id:'g33', title:'にく と さかな は たべません', meaningMr:'मी मांस आणि मासे खात नाही', explanation:'रेस्टॉरंटमध्ये आहार स्पष्ट करण्यासाठी नकारार्थी क्रियापद वापरा.', exampleJp:'にく と さかな は たべません。', exampleरोमाजी उच्चार:'Niku to sakana wa tabemasen.', exampleMr:'मी मांस आणि मासे खात नाही.', quizPrompt:'\'खात नाही\' हे कोणते रूप?', correct:'たべません', options:["たべます","たべません","たべました"] },
+            { id:'g34', title:'これは からい です', meaningMr:'हे तिखट आहे', explanation:'い-विशेषण वापरून चवीचे वर्णन करा.', exampleJp:'これは からい です。', exampleरोमाजी उच्चार:'Kore wa karai desu.', exampleMr:'हे तिखट आहे.', quizPrompt:'तिखट म्हणजे काय?', correct:'からい', options:["あまい","からい","つめたい"] },
+            { id:'g35', title:'おちゃ を おねがいします', meaningMr:'कृपया चहा द्या', explanation:'कॅफे किंवा रेस्टॉरंटमध्ये चहा मागण्याची नम्र पद्धत.', exampleJp:'おちゃ を おねがいします。', exampleरोमाजी उच्चार:'Ocha o onegaishimasu.', exampleMr:'कृपया चहा द्या.', quizPrompt:'चहा म्हणजे काय?', correct:'おちゃ', options:["おちゃ","おかね","おみず"] },
+            { id:'g36', title:'てつだって ください', meaningMr:'कृपया मदत करा', explanation:'कामाच्या ठिकाणी मदत मागण्यासाठी नम्र विनंती.', exampleJp:'てつだって ください。', exampleरोमाजी उच्चार:'Tetsudatte kudasai.', exampleMr:'कृपया मदत करा.', quizPrompt:'मदत करणे म्हणजे काय?', correct:'てつだって', options:["はしって","てつだって","まって"] },
+            { id:'g37', title:'あぶない です', meaningMr:'धोकादायक आहे', explanation:'सुरक्षा सूचना देताना किंवा धोका दिसल्यास वापरा.', exampleJp:'あぶない です。', exampleरोमाजी उच्चार:'Abunai desu.', exampleMr:'धोकादायक आहे.', quizPrompt:'धोकादायक यासाठी योग्य शब्द?', correct:'あぶない', options:["あぶない","あたらしい","おいしい"] },
+            { id:'g38', title:'あんぜん を かくにん して ください', meaningMr:'कृपया सुरक्षितता तपासा', explanation:'कारखान्यातील safety check साठी उपयोगी वाक्य.', exampleJp:'あんぜん を かくにん して ください。', exampleरोमाजी उच्चार:'Anzen o kakunin shite kudasai.', exampleMr:'कृपया सुरक्षितता तपासा.', quizPrompt:'सुरक्षितता म्हणजे काय?', correct:'あんぜん', options:["あんぜん","じかん","でんしゃ"] },
+            { id:'g39', title:'もういちど みせて ください', meaningMr:'कृपया पुन्हा दाखवा', explanation:'प्रशिक्षणात प्रक्रिया पुन्हा पाहण्यासाठी विनंती.', exampleJp:'もういちど みせて ください。', exampleरोमाजी उच्चार:'Mō ichido misete kudasai.', exampleMr:'कृपया पुन्हा दाखवा.', quizPrompt:'\'दाखवा\' या क्रियेसाठी कोणता शब्द?', correct:'みせて', options:["きいて","みせて","たべて"] },
+            { id:'g40', title:'わかりました', meaningMr:'मला समजले', explanation:'सूचना समजल्यावर नम्र प्रतिसाद म्हणून वापरा.', exampleJp:'わかりました。', exampleरोमाजी उच्चार:'Wakarimashita.', exampleMr:'मला समजले.', quizPrompt:'समजले यासाठी योग्य वाक्य?', correct:'わかりました', options:["わかりません","わかりました","すみません"] },
+            { id:'g41', title:'まだ わかりません', meaningMr:'मला अजून समजले नाही', explanation:'काही समजले नसल्यास प्रामाणिकपणे सांगण्यासाठी.', exampleJp:'まだ わかりません。', exampleरोमाजी उच्चार:'Mada wakarimasen.', exampleMr:'मला अजून समजले नाही.', quizPrompt:'समजले नाही यासाठी कोणता शब्द?', correct:'わかりません', options:["わかりました","わかりません","できます"] },
+            { id:'g42', title:'きをつけて ください', meaningMr:'कृपया काळजी घ्या', explanation:'सुरक्षा आणि दैनंदिन संभाषणात वापरले जाणारे वाक्य.', exampleJp:'きをつけて ください。', exampleरोमाजी उच्चार:'Ki o tsukete kudasai.', exampleMr:'कृपया काळजी घ्या.', quizPrompt:'काळजी घ्या या वाक्यातील क्रिया?', correct:'きをつけて', options:["きをつけて","おきて","たべて"] },
+            { id:'g43', title:'きょう は やすみ です', meaningMr:'आज सुट्टी आहे', explanation:'दिवस आणि सुट्टीबद्दल बोलताना वापरा.', exampleJp:'きょう は やすみ です。', exampleरोमाजी उच्चार:'Kyō wa yasumi desu.', exampleMr:'आज सुट्टी आहे.', quizPrompt:'आज यासाठी शब्द?', correct:'きょう', options:["きのう","きょう","あした"] },
+            { id:'g44', title:'あした は はやく おきます', meaningMr:'उद्या लवकर उठेन', explanation:'भविष्यातील नियोजित कृती सांगण्यासाठी वर्तमान नम्र रूप वापरता येते.', exampleJp:'あした は はやく おきます。', exampleरोमाजी उच्चार:'Ashita wa hayaku okimasu.', exampleMr:'उद्या लवकर उठेन.', quizPrompt:'उद्या म्हणजे काय?', correct:'あした', options:["きょう","きのう","あした"] },
+            { id:'g45', title:'いっしょに いきましょう', meaningMr:'चला, एकत्र जाऊया', explanation:'ましょう वापरून एकत्र काही करण्याची सूचना द्या.', exampleJp:'いっしょに いきましょう。', exampleरोमाजी उच्चार:'Issho ni ikimashō.', exampleMr:'चला, एकत्र जाऊया.', quizPrompt:'\'चला जाऊया\' साठी शेवट?', correct:'ましょう', options:["ません","ました","ましょう"] },
+            { id:'g46', title:'しゃしん を とって も いい です か', meaningMr:'फोटो काढायला चालेल का?', explanation:'परवानगी मागताना てもいいですか हा नमुना वापरा.', exampleJp:'しゃしん を とって も いい です か。', exampleरोमाजी उच्चार:'Shashin o totte mo ii desu ka?', exampleMr:'फोटो काढायला चालेल का?', quizPrompt:'परवानगी विचारणारा नमुना कोणता?', correct:'てもいいですか', options:["てはいけません","てもいいですか","たいです"] },
+            { id:'g47', title:'ここ で まって ください', meaningMr:'कृपया येथे थांबा', explanation:'ठिकाण आणि विनंती एकत्र वापरण्याचा नमुना.', exampleJp:'ここ で まって ください。', exampleरोमाजी उच्चार:'Koko de matte kudasai.', exampleMr:'कृपया येथे थांबा.', quizPrompt:'\'येथे\' यासाठी योग्य शब्द?', correct:'ここ', options:["そこ","ここ","あそこ"] },
+            { id:'g48', title:'おしえて ください', meaningMr:'कृपया मला शिकवा / सांगा', explanation:'माहिती किंवा पद्धत समजून घेण्यासाठी नम्र विनंती.', exampleJp:'おしえて ください。', exampleरोमाजी उच्चार:'Oshiete kudasai.', exampleMr:'कृपया मला शिकवा / सांगा.', quizPrompt:'\'सांगा/शिकवा\' कोणता शब्द?', correct:'おしえて', options:["おしえて","わすれて","はしって"] },
+            { id:'g49', title:'しつもん が あります', meaningMr:'मला एक प्रश्न आहे', explanation:'प्रशिक्षण किंवा वर्गात प्रश्न विचारण्यापूर्वी वापरा.', exampleJp:'しつもん が あります。', exampleरोमाजी उच्चार:'Shitsumon ga arimasu.', exampleMr:'मला एक प्रश्न आहे.', quizPrompt:'प्रश्न म्हणजे काय?', correct:'しつもん', options:["しごと","しつもん","じかん"] },
+            { id:'g50', title:'おつかれさま です', meaningMr:'मेहनतीबद्दल धन्यवाद / छान काम', explanation:'कामाच्या ठिकाणी सहकाऱ्यांना अभिवादन किंवा कामानंतर म्हणतात.', exampleJp:'おつかれさま です。', exampleरोमाजी उच्चार:'Otsukaresama desu.', exampleMr:'तुमच्या मेहनतीबद्दल धन्यवाद.', quizPrompt:'कामाच्या ठिकाणी वापरले जाणारे अभिवादन कोणते?', correct:'おつかれさまです', options:["おやすみ","おつかれさまです","いただきます"] }
         ];
 
         const quizQuestions = [
@@ -764,31 +764,31 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
             const add = (q,hint,correct,note,pool) => { const wrong=pick(pool.filter(x=>x!==correct),3); if(wrong.length<3)return; quizQuestions.push({q:q,jpHint:hint,options:pick([correct,...wrong],4),answer:correct,mrNote:note}); };
             const readings=kana.map(x=>x.r), hiragana=kana.map(x=>x.h), katakana=kana.map(x=>x.k), marathi=kana.map(x=>x.mr);
             kana.forEach(x=>{
-                add("「"+x.h+"」 या Hiragana अक्षराचा Romaji कोणता?",x.h,x.r,x.h+" चा उच्चार "+x.mr+" असा होतो.",readings);
-                add("「"+x.k+"」 या Katakana अक्षराचा Romaji कोणता?",x.k,x.r,x.k+" हे "+x.r+" असे वाचतात.",readings);
+                add("「"+x.h+"」 या Hiragana अक्षराचा रोमाजी उच्चार कोणता?",x.h,x.r,x.h+" चा उच्चार "+x.mr+" असा होतो.",readings);
+                add("「"+x.k+"」 या Katakana अक्षराचा रोमाजी उच्चार कोणता?",x.k,x.r,x.k+" हे "+x.r+" असे वाचतात.",readings);
                 add("「"+x.r+"」 हा आवाज दर्शवणारे Hiragana अक्षर निवडा.",x.r,x.h,"योग्य Hiragana अक्षर "+x.h+" आहे.",hiragana);
                 add("「"+x.r+"」 हा आवाज दर्शवणारे Katakana अक्षर निवडा.",x.r,x.k,"योग्य Katakana अक्षर "+x.k+" आहे.",katakana);
                 add("「"+x.h+"」 या अक्षराचा मराठी जवळचा उच्चार कोणता?",x.h,x.mr,"जवळचा मराठी उच्चार "+x.mr+" आहे.",marathi);
                 add("「"+x.h+"」 चे योग्य Katakana रूप कोणते?",x.h,x.k,"Hiragana "+x.h+" आणि Katakana "+x.k+".",katakana);
                 add("「"+x.k+"」 चे योग्य Hiragana रूप कोणते?",x.k,x.h,"Katakana "+x.k+" चे Hiragana रूप "+x.h+".",hiragana);
-                add("Romaji "+x.r+" साठी योग्य अक्षरजोडी कोणती?",x.r,x.h+" / "+x.k,"Hiragana "+x.h+", Katakana "+x.k+".",kana.map(v=>v.h+" / "+v.k));
-                add("「"+x.h+"」 हे कोणत्या लिपीतील अक्षर आहे?",x.h,"Hiragana","हे Hiragana अक्षर आहे.",["Hiragana","Katakana","Kanji","Romaji"]);
-                add("「"+x.k+"」 हे कोणत्या लिपीतील अक्षर आहे?",x.k,"Katakana","हे Katakana अक्षर आहे.",["Hiragana","Katakana","Kanji","Romaji"]);
+                add("रोमाजी उच्चार "+x.r+" साठी योग्य अक्षरजोडी कोणती?",x.r,x.h+" / "+x.k,"Hiragana "+x.h+", Katakana "+x.k+".",kana.map(v=>v.h+" / "+v.k));
+                add("「"+x.h+"」 हे कोणत्या लिपीतील अक्षर आहे?",x.h,"Hiragana","हे Hiragana अक्षर आहे.",["Hiragana","Katakana","Kanji","रोमाजी उच्चार"]);
+                add("「"+x.k+"」 हे कोणत्या लिपीतील अक्षर आहे?",x.k,"Katakana","हे Katakana अक्षर आहे.",["Hiragana","Katakana","Kanji","रोमाजी उच्चार"]);
             });
             const meanings=vocabList.map(v=>v.mr), words=vocabList.map(v=>v.jp), romaji=vocabList.map(v=>v.romaji);
             vocabList.forEach(v=>{
                 add("「"+v.jp+"」 या जपानी शब्दाचा मराठी अर्थ काय?",v.jp,v.mr,v.romaji+" म्हणजे "+v.mr+".",meanings);
                 add("मराठी अर्थ "+v.mr+" यासाठी योग्य जपानी शब्द निवडा.",v.mr,v.jp,v.jp+" म्हणजे "+v.mr+".",words);
-                add("「"+v.jp+"」 या शब्दाचे Romaji कोणते?",v.jp,v.romaji,"उच्चार: "+v.romaji+".",romaji);
+                add("「"+v.jp+"」 या शब्दाचे रोमाजी उच्चार कोणते?",v.jp,v.romaji,"उच्चार: "+v.romaji+".",romaji);
             });
             let cycle=0;
             while(quizQuestions.length<1000 && cycle<5000){
                 const x=kana[cycle%kana.length], mode=Math.floor(cycle/kana.length)%5, n=cycle+1;
-                if(mode===0)add("जलद सराव "+n+": "+x.h+" चा योग्य Romaji निवडा.",x.h,x.r,"योग्य उत्तर "+x.r+".",readings);
-                if(mode===1)add("ओळखा "+n+": Romaji "+x.r+" साठी Hiragana कोणते?",x.r,x.h,"योग्य अक्षर "+x.h+".",hiragana);
+                if(mode===0)add("जलद सराव "+n+": "+x.h+" चा योग्य रोमाजी उच्चार निवडा.",x.h,x.r,"योग्य उत्तर "+x.r+".",readings);
+                if(mode===1)add("ओळखा "+n+": रोमाजी उच्चार "+x.r+" साठी Hiragana कोणते?",x.r,x.h,"योग्य अक्षर "+x.h+".",hiragana);
                 if(mode===2)add("लिपी सराव "+n+": "+x.k+" चे Hiragana रूप कोणते?",x.k,x.h,"योग्य रूप "+x.h+".",hiragana);
                 if(mode===3)add("उच्चार सराव "+n+": "+x.h+" चा मराठी जवळचा आवाज कोणता?",x.h,x.mr,"जवळचा आवाज "+x.mr+".",marathi);
-                if(mode===4)add("लिपी ओळखा "+n+": "+x.k+" कोणत्या लिपीत आहे?",x.k,"Katakana","हे Katakana अक्षर आहे.",["Hiragana","Katakana","Kanji","Romaji"]);
+                if(mode===4)add("लिपी ओळखा "+n+": "+x.k+" कोणत्या लिपीत आहे?",x.k,"Katakana","हे Katakana अक्षर आहे.",["Hiragana","Katakana","Kanji","रोमाजी उच्चार"]);
                 cycle++;
             }
             const unique=new Map(); quizQuestions.forEach(q=>unique.set(q.q,q));
@@ -822,7 +822,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                     const parsed = JSON.parse(saved);
                     appState = { ...appState, ...parsed };
                     
-                    // Streak check
+                    // सलग अभ्यास check
                     const today = new Date().toDateString();
                     if (appState.lastVisit !== today) {
                         appState.streak += 1;
@@ -1029,7 +1029,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                     <div class="col-span-full text-center py-12 bg-creamJp-50 rounded-2xl border border-creamJp-200">
                         <span class="text-4xl block mb-2">🎉</span>
                         <p class="font-bold text-indigoJp-900 font-mr">खूप छान! तुम्ही या विभागातील सर्व शब्द शिकला आहात!</p>
-                        <p class="text-xs text-gray-500 mt-1">Uncheck "Hide Mastered Words" to review them anytime.</p>
+                        <p class="text-xs text-gray-500 mt-1">Uncheck "Hide पक्के केलेले Words" to review them anytime.</p>
                     </div>
                 `;
                 return;
@@ -1062,7 +1062,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                                     <span><i class="fa-solid fa-rotate mr-1"></i> Tap to flip</span>
                                     <button onclick="toggleLearnedWord('${item.id}', event)" class="px-2.5 py-1 rounded-lg font-semibold transition flex items-center gap-1 ${isLearned ? 'bg-emerald-600 text-white' : 'bg-white text-gray-700 border border-gray-300 hover:bg-emerald-50'}">
                                         <i class="fa-solid ${isLearned ? 'fa-check' : 'fa-plus'}"></i>
-                                        <span>${isLearned ? 'Mastered' : 'Mark Learned'}</span>
+                                        <span>${isLearned ? 'पक्के केलेले' : 'Mark Learned'}</span>
                                     </button>
                                 </div>
                             </div>
@@ -1084,7 +1084,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                                 <div class="flex items-center justify-between pt-2 border-t border-indigoJp-700 text-xs">
                                     <span class="text-indigoJp-100"><i class="fa-solid fa-rotate mr-1"></i> Flip back</span>
                                     <button onclick="toggleLearnedWord('${item.id}', event)" class="px-2.5 py-1 rounded-lg font-semibold transition ${isLearned ? 'bg-emerald-500 text-white' : 'bg-white/15 text-white hover:bg-white/25'}">
-                                        ${isLearned ? '✓ Mastered' : '+ Mark Learned'}
+                                        ${isLearned ? '✓ पक्के केलेले' : '+ Mark Learned'}
                                     </button>
                                 </div>
                             </div>
@@ -1112,7 +1112,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                     <div class="bg-white rounded-xl p-4 border border-creamJp-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <p class="font-jp text-lg font-bold text-indigoJp-900">${g.exampleJp}</p>
-                            <p class="text-xs font-semibold text-crimsonJp-600">${g.exampleRomaji}</p>
+                            <p class="text-xs font-semibold text-crimsonJp-600">${g.exampleरोमाजी उच्चार}</p>
                             <p class="text-sm text-gray-700 font-mr mt-1">${g.exampleMr}</p>
                         </div>
                         <button onclick="speakJapanese('${g.exampleJp}')" class="bg-indigoJp-50 hover:bg-indigoJp-100 text-indigoJp-900 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 self-start sm:self-center transition">
@@ -1174,7 +1174,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                         <p class="text-base font-mr font-semibold text-gray-700 max-w-md mx-auto">${message}</p>
                         <button onclick="restartQuiz()" class="mt-4 bg-indigoJp-900 hover:bg-indigoJp-800 text-white font-bold px-6 py-3 rounded-xl shadow-md transition inline-flex items-center gap-2">
                             <i class="fa-solid fa-rotate-right"></i>
-                            <span>Try Again (पुन्हा खेळा)</span>
+                            <span>पुन्हा प्रयत्न करा</span>
                         </button>
                     </div>
                 `;
@@ -1185,8 +1185,8 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
             container.innerHTML = `
                 <div class="space-y-5">
                     <div class="flex items-center justify-between text-xs font-bold text-gray-500">
-                        <span>Question ${quizState.currentIdx + 1} of ${quizQuestions.length}</span>
-                        <span>Current Score: ${quizState.score}</span>
+                        <span>प्रश्न ${quizState.currentIdx + 1} / ${quizQuestions.length}</span>
+                        <span>आतापर्यंतचे गुण: ${quizState.score}</span>
                     </div>
                     <div class="w-full bg-creamJp-200 h-2 rounded-full overflow-hidden">
                         <div class="bg-crimsonJp-600 h-full transition-all duration-300" style="width: ${((quizState.currentIdx) / quizQuestions.length) * 100}%"></div>
@@ -1238,7 +1238,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 feedback.className = 'rounded-xl p-4 font-mr text-sm bg-emerald-100 text-emerald-900 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
                 feedback.innerHTML = `
                     <div><strong>Sugoi! खूप छान!</strong> ${q.mrNote}</div>
-                    <button onclick="nextQuizQuestion()" class="bg-emerald-700 text-white px-4 py-2 rounded-lg font-bold text-xs shrink-0">Next Question →</button>
+                    <button onclick="nextQuizQuestion()" class="bg-emerald-700 text-white px-4 py-2 rounded-lg font-bold text-xs shrink-0">पुढचा प्रश्न →</button>
                 `;
             } else {
                 btn.classList.remove('border-creamJp-200');
@@ -1246,7 +1246,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 feedback.className = 'rounded-xl p-4 font-mr text-sm bg-red-100 text-red-900 border border-red-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
                 feedback.innerHTML = `
                     <div><strong>काळजी करू नका!</strong> बरोबर उत्तर <strong>${q.answer}</strong> आहे. ${q.mrNote}</div>
-                    <button onclick="nextQuizQuestion()" class="bg-crimsonJp-600 text-white px-4 py-2 rounded-lg font-bold text-xs shrink-0">Next Question →</button>
+                    <button onclick="nextQuizQuestion()" class="bg-crimsonJp-600 text-white px-4 py-2 rounded-lg font-bold text-xs shrink-0">पुढचा प्रश्न →</button>
                 `;
             }
             feedback.classList.remove('hidden');
@@ -1325,7 +1325,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
             const inputEl=document.getElementById('ai-input'),userQuery=inputEl.value.trim();
             if(!userQuery){showToast('कृपया आधी प्रश्न लिहा.','info');inputEl.focus();return;}
             const btn=document.getElementById('ai-submit-btn'),area=document.getElementById('ai-response-area');
-            btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> <span>Sensei विचार करत आहेत...</span>';
+            btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> <span>सेन्सेई विचार करत आहेत...</span>';
             area.innerHTML='<div class="bg-creamJp-50 border border-creamJp-200 rounded-2xl p-5 text-center"><p class="font-bold text-indigoJp-900">वैभव सेन्सेई उत्तर तयार करत आहेत...</p></div>';
             try{
                 await new Promise(resolve=>setTimeout(resolve,180));
@@ -1333,11 +1333,11 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 area.innerHTML='<article class="bg-gradient-to-br from-indigoJp-900 to-indigoJp-800 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-indigoJp-700 space-y-4">'+
                 '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-indigoJp-700"><div><span class="text-sm uppercase tracking-wider text-sakura-200 font-bold">Vaibhav Sensei • Japanese</span><h3 class="font-jp text-3xl sm:text-4xl font-bold text-white mt-2">'+escapeSenseiHtml(data.jp)+'</h3><p class="font-jp text-xl text-indigoJp-100 mt-2">'+safeKana+'</p></div>'+
                 '<button onclick="speakJapanese(\''+safeKana.replace(/'/g,"\\'")+'\')" class="bg-crimsonJp-600 hover:bg-crimsonJp-500 text-white font-bold px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2"><i class="fa-solid fa-volume-high"></i><span>उच्चार ऐका</span></button></div>'+
-                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="bg-white/10 rounded-xl p-4 border border-white/10"><span class="text-sm text-indigoJp-100 block">Romaji</span><span class="font-bold text-xl text-yellow-300">'+escapeSenseiHtml(data.romaji)+'</span></div><div class="bg-white/10 rounded-xl p-4 border border-white/10"><span class="text-sm text-indigoJp-100 block">मराठी उच्चार</span><span class="font-bold text-xl font-mr text-emerald-300">'+escapeSenseiHtml(data.mr)+'</span></div></div>'+
+                '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="bg-white/10 rounded-xl p-4 border border-white/10"><span class="text-sm text-indigoJp-100 block">रोमाजी उच्चार</span><span class="font-bold text-xl text-yellow-300">'+escapeSenseiHtml(data.romaji)+'</span></div><div class="bg-white/10 rounded-xl p-4 border border-white/10"><span class="text-sm text-indigoJp-100 block">मराठी उच्चार</span><span class="font-bold text-xl font-mr text-emerald-300">'+escapeSenseiHtml(data.mr)+'</span></div></div>'+
                 '<div class="bg-creamJp-50 text-indigoJp-900 rounded-xl p-4 space-y-2"><p class="text-base font-bold text-crimsonJp-600">अर्थ: '+escapeSenseiHtml(data.meaning)+'</p><p class="text-base font-mr leading-relaxed">'+escapeSenseiHtml(data.note)+'</p></div><p class="text-xs text-indigoJp-100">Offline Sensei Tutor • N5 धडे • इंटरनेट/API key शिवाय चालतो</p></article>';
                 addXP(5,'Sensei सोबत सराव केल्याबद्दल +5 XP!');
             }catch(error){area.innerHTML='<div class="bg-red-50 border border-red-200 text-red-800 rounded-2xl p-5 font-mr">उत्तर तयार करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.</div>';}
-            finally{btn.disabled=false;btn.innerHTML='<span>Ask Sensei</span> <i class="fa-solid fa-paper-plane"></i>';}
+            finally{btn.disabled=false;btn.innerHTML='<span>सेन्सेईला विचारा</span> <i class="fa-solid fa-paper-plane"></i>';}
         }
 
         // ==========================================
@@ -1384,7 +1384,7 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
                 const manifestObj = {
                     name: 'Vaibhav Japanese Sensei | वैभव जपानी सेन्सेई',
                     short_name: 'Vaibhav Sensei',
-                    description: 'Learn Japanese (Hiragana, Katakana, JLPT N5 Vocab, Grammar, Quiz & AI Sensei) with Marathi & English support.',
+                    description: 'हिरागाना, काताकाना, JLPT N5 शब्द, व्याकरण आणि सराव चाचणी मराठीतून शिका.',
                     start_url: './',
                     display: 'standalone',
                     background_color: '#fdfbf7',
@@ -1462,10 +1462,10 @@ button{min-height:44px;font-weight:700}input,textarea{font-size:1.08rem!importan
 
             if (navigator.onLine) {
                 icon.className = 'fa-solid fa-wifi text-emerald-600 mt-1';
-                text.textContent = 'Online Mode:';
+                text.textContent = 'इंटरनेट सुरू:';
             } else {
                 icon.className = 'fa-solid fa-plane-slash text-amber-600 mt-1';
-                text.textContent = 'Offline Mode:';
+                text.textContent = 'इंटरनेट बंद:';
             }
         }
 
@@ -1497,7 +1497,7 @@ header{background:linear-gradient(115deg,#101d35 0%,#1c355d 58%,#8e2535 100%)!im
 .vs-quiz-count{display:inline-flex;align-items:center;gap:7px;background:#fff4dc;color:#805316;border:1px solid #f2d79b;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800}
 button:focus-visible{outline:3px solid #e7b85c;outline-offset:3px}
 </style>
-<button class="vs-audio-fab" onclick="speakJapanese('こんにちは。わたしはヴァイバヴです。よろしくおねがいします。')" aria-label="Test Japanese audio">🔊 Audio Test / आवाज तपासा</button>
+<button class="vs-audio-fab" onclick="speakJapanese('こんにちは。わたしはヴァイバヴです。よろしくおねがいします。')" aria-label="Test Japanese audio">🔊 जपानी उच्चार तपासा</button>
 <script>
 document.addEventListener("DOMContentLoaded",function(){
  const header=document.querySelector("header .max-w-6xl");
